@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/misans-regular.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/noto-serif-sc-700.woff2">
-<link rel="stylesheet" href="/theme.css?v=20261024e">
+<link rel="stylesheet" href="/theme.css?v=20261026a">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -54,8 +54,8 @@
     <h1 class="reveal in" data-delay="1">每一版，改了什么。</h1>
     <p class="sec-desc reveal in" data-delay="2">版本倒序。只记用户能感知的变化，工程细节与校验记录在 GitHub Release 里。</p>
     <div class="cl-now reveal in" data-delay="3">
-      <div class="cl-now-kicker">最新发布 · v0.17.1 · 2026-10-24</div>
-      <p class="cl-now-text">修复流式回复期间思考内容被当成正文渲染、把真正的回复顶掉的问题（0.17.0 引入；会话数据本身无损）</p>
+      <div class="cl-now-kicker">最新发布 · v0.18.0 · 2026-10-26</div>
+      <p class="cl-now-text">记忆主动检索上线：对话中可以直接让助手检索长期记忆，自动排除本轮开头已注入的部分；检索失败如实回报，不打断任务</p>
     </div>
   </div>
 </header>
@@ -63,12 +63,30 @@
 <section id="history">
   <div class="wrap cl-shell">
 
+    <article class="cl-entry" id="v0-18-0">
+      <div class="cl-head">
+        <h2 class="cl-ver">v0.18.0</h2>
+        <span class="cl-date">2026-10-26</span>
+        <a class="cl-link" href="https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v0.18.0" target="_blank" rel="noopener">Release ↗</a>
+        <span class="cl-badge">最新</span>
+      </div>
+      <div class="cl-body">
+        <p class="cl-title">记忆主动检索 + 会话流收尾改版</p>
+        <ul class="cl-items">
+          <li><b>记忆主动检索</b>：对话中可以直接让助手检索长期记忆，自动排除本轮开头已注入的部分；检索失败如实回报，不打断任务。</li>
+          <li>执行过程组（原「工作流程」）：运行中默认展开、实时呼吸反馈，结束后收起；手动点开/收起的状态会被保留。</li>
+          <li>任务计划（todos）停靠到输入框上方，不再插在消息流里把历史内容顶开。</li>
+          <li>新增轮次收尾区：交付卡、总结、本轮产物集中呈现。</li>
+          <li>修复：重发一条与历史消息相同的内容，气泡不再被误判「已到达」而消失。</li>
+        </ul>
+      </div>
+    </article>
+
     <article class="cl-entry" id="v0-17-1">
       <div class="cl-head">
         <h2 class="cl-ver">v0.17.1</h2>
         <span class="cl-date">2026-10-24</span>
         <a class="cl-link" href="https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v0.17.1" target="_blank" rel="noopener">Release ↗</a>
-        <span class="cl-badge">最新</span>
       </div>
       <div class="cl-body">
         <p class="cl-title">修复流式期间思考内容串入正文</p>
@@ -369,6 +387,6 @@
   </div>
 </footer>
 
-<script src="/theme.js?v=20261024e"></script>
+<script src="/theme.js?v=20261026a"></script>
 </body>
 </html>
