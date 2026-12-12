@@ -1,211 +1,102 @@
+const menu = document.querySelector('.menu');
+const nav = document.getElementById('navLinks');
 
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+}
 
-  /* ── nav 滚动阴影 ── */
-  var nav = document.querySelector('nav');
-  if (nav && !reduce) {
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* ── scroll reveal ── */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* ── 移动端汉堡菜单(≤760px 时显示;展开/收起 + 点链接自动收起) ── */
-  var burger = document.querySelector('.nav-burger');
-  var navLinks = document.querySelector('.nav-links');
-  if (burger && navLinks) {
-    var setOpen = function (open) {
-      navLinks.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-    burger.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setOpen(!navLinks.classList.contains('open'));
-    });
-    navLinks.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        setOpen(false);
-        burger.focus();
-      }
-    });
-    document.addEventListener('click', function (e) {
-      if (navLinks.classList.contains('open') &&
-          !navLinks.contains(e.target) && !burger.contains(e.target)) setOpen(false);
-    });
-  }
-
-  /* ── features 页 TOC 滚动高亮：当前章节在侧栏目录中标出 ── */
-  var tocLinks = document.querySelectorAll('.docs-side a[href^="#f-"]');
-  if (tocLinks.length && 'IntersectionObserver' in window) {
-    var sections = [];
-    tocLinks.forEach(function (a) {
-      var el = document.querySelector(a.getAttribute('href'));
-      if (el) sections.push({ el: el, link: a });
-    });
-    var current = null;
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        if (current) current.classList.remove('active');
-        current = entry.target._tocLink;
-        current.classList.add('active');
-      });
-    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
-    sections.forEach(function (s) { s.el._tocLink = s.link; spy.observe(s.el); });
-  }
-
-  /* ── features 筛选：按 article 的 data-group 驱动条目与侧栏，无 JS 时 chips 不出现 ── */
-  var filterBar = document.querySelector('.docs-filter');
-  if (filterBar) {
-    var chips = Array.prototype.slice.call(filterBar.querySelectorAll('.chip'));
-    var items = Array.prototype.slice.call(document.querySelectorAll('.docs-item'));
-    var sideLinks = [];
-    var sideLabels = [];
-    var currentLabel = null;
-    Array.prototype.forEach.call(document.querySelectorAll('.docs-side > *'), function (node) {
-      if (node.classList.contains('docs-side-group')) {
-        currentLabel = { el: node, links: [] };
-        sideLabels.push(currentLabel);
-      } else if (currentLabel && node.tagName === 'A') {
-        currentLabel.links.push(node);
-        sideLinks.push(node);
-      }
-    });
-    var groupFor = {};
-    items.forEach(function (item) { groupFor['#' + item.id] = item.getAttribute('data-group'); });
-
-    var applyFilter = function (filter) {
-      chips.forEach(function (chip) {
-        chip.setAttribute('aria-pressed', chip.getAttribute('data-filter') === filter ? 'true' : 'false');
-      });
-      items.forEach(function (item) {
-        item.hidden = filter !== 'all' && item.getAttribute('data-group') !== filter;
-      });
-      sideLinks.forEach(function (link) {
-        link.hidden = filter !== 'all' && groupFor[link.getAttribute('href')] !== filter;
-        if (link.hidden) link.classList.remove('active');
-      });
-      sideLabels.forEach(function (group) {
-        group.el.hidden = !group.links.some(function (link) { return !link.hidden; });
-      });
-      var section = document.getElementById('features-docs');
-      if (section) {
-        var target = section.getBoundingClientRect().top + window.scrollY - 60;
-        if (window.scrollY > target) window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
-      }
-    };
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () { applyFilter(chip.getAttribute('data-filter')); });
-    });
-    document.documentElement.classList.add('filters-ready');
-  }
-})();
-
-/* Shared playback controls for the two interactive product demonstrations. */
-window.LecternTimeline = function (options) {
-  var track = options.track, button = options.button, icon = options.icon;
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var value = motion.matches ? 100 : 0, playing = !motion.matches;
-  var frameId = null, last = null;
-  track.tabIndex = 0;
-  track.setAttribute('aria-valuemin', '0');
-  track.setAttribute('aria-valuemax', '100');
-  function render() {
-    track.setAttribute('aria-valuenow', String(Math.round(value)));
-    track.setAttribute('aria-valuetext', (value * options.duration / 100000).toFixed(1) + ' 秒，共 ' + options.duration / 1000 + ' 秒');
-    button.setAttribute('aria-label', playing ? '暂停演示' : value >= 100 ? '重播演示' : '播放演示');
-    icon.innerHTML = playing
-      ? '<rect x="1" y="1" width="3" height="8"/><rect x="6" y="1" width="3" height="8"/>'
-      : '<path d="M2 1 L9 5 L2 9 Z"/>';
-    options.render(value, playing);
-  }
-  function stop() {
-    playing = false;
-    if (frameId !== null) cancelAnimationFrame(frameId);
-    frameId = null;
-    last = null;
-  }
-  function frame(time) {
-    frameId = null;
-    if (!playing) return;
-    if (last !== null) value = Math.min(100, value + (time - last) / options.duration * 100);
-    last = time;
-    if (value >= 100) stop();
-    render();
-    if (playing) frameId = requestAnimationFrame(frame);
-  }
-  function seek(next) {
-    stop();
-    value = Math.max(0, Math.min(100, next));
-    render();
-  }
-  button.addEventListener('click', function () {
-    if (playing) stop();
-    else {
-      if (value >= 100) { value = 0; if (options.reset) options.reset(); }
-      playing = true;
-      frameId = requestAnimationFrame(frame);
-    }
-    render();
+if (menu) {
+  menu.hidden = false;
+  menu.addEventListener('click', () => {
+    const opening = menu.getAttribute('aria-expanded') === 'false';
+    setMenu(opening);
+    if (opening) nav.querySelector('a').focus();
   });
-  track.addEventListener('keydown', function (event) {
-    var next;
-    switch (event.key) {
-      case 'ArrowLeft': case 'ArrowDown': next = value - 5; break;
-      case 'ArrowRight': case 'ArrowUp': next = value + 5; break;
-      case 'Home': next = 0; break;
-      case 'End': next = 100; break;
-      case 'PageDown': next = value - 10; break;
-      case 'PageUp': next = value + 10; break;
-      default: return;
-    }
-    event.preventDefault();
-    seek(next);
-  });
-  function seekPointer(event) {
-    var rect = track.getBoundingClientRect();
-    seek((event.clientX - rect.left) / rect.width * 100);
-  }
-  track.addEventListener('pointerdown', function (event) {
-    if (!event.isPrimary || event.button !== 0) return;
-    track.focus();
-    track.setPointerCapture(event.pointerId);
-    seekPointer(event);
-    event.preventDefault();
-  });
-  track.addEventListener('pointermove', function (event) {
-    if (track.hasPointerCapture(event.pointerId)) seekPointer(event);
-  });
-  track.addEventListener('pointerup', function (event) {
-    if (track.hasPointerCapture(event.pointerId)) {
-      seekPointer(event);
-      track.releasePointerCapture(event.pointerId);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
     }
   });
-  motion.addEventListener('change', function (event) {
-    if (event.matches) seek(100);
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) setMenu(false);
   });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { stop(); render(); }
+  document.querySelector('header').addEventListener('focusout', event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
   });
-  render();
-  if (playing) frameId = requestAnimationFrame(frame);
-};
+}
+
+for (const button of document.querySelectorAll('[data-copy]')) {
+  if (!navigator.clipboard) continue;
+  const source = document.getElementById(button.dataset.copy);
+  const label = button.textContent;
+  button.hidden = false;
+  button.setAttribute('aria-live', 'polite');
+  let timer;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = '已复制 ✓';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      button.textContent = '已选中，请手动复制';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { button.textContent = label; }, 2200);
+  });
+}
+
+for (const group of document.querySelectorAll('[data-panels]')) {
+  const list = group.querySelector('.tabs');
+  const buttons = [...list.querySelectorAll('button')];
+  function select(active) {
+    for (const button of buttons) {
+      button.setAttribute('aria-selected', String(button === active));
+      button.tabIndex = button === active ? 0 : -1;
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+    }
+  }
+  list.setAttribute('role', 'tablist');
+  for (const [index, button] of buttons.entries()) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    button.id = panel.id + '-tab';
+    button.setAttribute('role', 'tab');
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', button.id);
+    panel.tabIndex = 0;
+    button.addEventListener('click', () => select(button));
+    button.addEventListener('keydown', event => {
+      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: buttons.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = buttons[(next + buttons.length) % buttons.length];
+      select(target);
+      target.focus();
+    });
+  }
+  select(buttons[0]);
+  list.hidden = false;
+}
+
+// 从云形轮廓绘制线条，所有内容在关闭脚本时仍可阅读。
+for (const figure of document.querySelectorAll('#workflow, .share-art')) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 1100 840');
+  svg.setAttribute('class', 'contours');
+  svg.setAttribute('aria-hidden', 'true');
+  const rings = document.createElementNS(ns, 'g');
+  rings.setAttribute('fill', 'none');
+  rings.setAttribute('stroke', 'currentColor');
+  for (let i = 0; i < 43; i++) {
+    const ring = document.createElementNS(ns,'path');
+    ring.setAttribute('d','M-376 15C-388-129-293-135-217-177S-92-388 63-370C193-356 180-184 297-153S477-44 423 105C344 321 106 124 15 195S-202 381-323 268C-419 178-369 99-376 15Z');
+    ring.setAttribute('transform', 'translate(550 420) rotate(' + (i * .85 - 25) + ') scale(' + (1.16 - i * .013) + ')');
+    rings.append(ring);
+  }
+  svg.append(rings);
+  figure.prepend(svg);
+}

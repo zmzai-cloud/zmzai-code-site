@@ -1,82 +1,128 @@
 #!/usr/bin/env python3
-"""把 release.json 的版本号与下载直链同步进各页面（含 404 与更新日志）。
-
-发版流程：改 release.json → python3 scripts/sync-version.py → git diff 复核。
-只动「锚定位置」（下载直链、tag 链接、CTA、pill、footer、资源版本号），
-正文里提到历史版本的叙述（如「已上线（0.10）」）一律不碰。
-更新日志只同步资源版本与页首说明，历史条目的 Release 链接必须原样保留。
-"""
+"""将 pages/ 与 release.json 渲染到站点根目录。--check 只检查差异。"""
+import argparse
+import hashlib
 import json
-import re
 import sys
+import plistlib
+import zipfile
+from html import escape
 from pathlib import Path
+from string import Template
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "features.html", "why.html", "roadmap.html", "404.html"]
-CHANGELOG = "changelog.html"
-VER = r"\d+\.\d+\.\d+"
-
-rel = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
-v = rel["version"]
-tag_url = f"https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v{v}"
-
-RULES = [
-    ("资源版本参数", rf'(<link rel="stylesheet" href="/theme\.css\?v=)[^"]+', r'\g<1>' + rel["asset_rev"]),
-    ("资源版本参数", rf'(<script src="/theme\.js\?v=)[^"]+', r'\g<1>' + rel["asset_rev"]),
-    ("Release tag 链接", rf'href="https://github\.com/zmzai-cloud/zmzai-lectern/releases/tag/v{VER}"', f'href="{tag_url}"'),
-    # 只换版本段，不换目录前缀。曾经误写成把整段换成 oss（完整 URL），每次运行
-    # 都会往每个直链前多叠一个 "releaseshttps://..."，下载链接越同步越坏。
-    ("OSS 直链目录", rf'/harness/v{VER}/', f"/harness/v{v}/"),
-    ("macOS/Windows 包名", rf'Lectern-(Setup-)?{VER}(\.exe|-arm64(?:-mac)?\.dmg|-arm64\.dmg|-arm64-mac\.zip|-win\.zip)', r'Lectern-\g<1>' + v + r'\g<2>'),
-    ("导航下载按钮", rf'下载 v{VER}', f"下载 v{v}"),
-    ("页脚版本链接", rf'>v{VER}</a>', f">v{v}</a>"),
-    ("下载表平台行", rf'· v{VER}</small>', f"· v{v}</small>"),
-    ("CTA 说明行", rf'v{VER} · Apple Silicon', f"v{v} · Apple Silicon"),
-    ("Hero 版本 pill", rf'(<span class="pill-dot"[^>]*></span>)v{VER}[^<]*', r"\g<1>" + rel["pill"]),
-    ("发版说明行", r'(<p class="dl-release[^"]*"[^>]*>).*?(</p>)', r"\g<1>" + f"v{v} · {rel['release_date']} · " + '<a href="changelog.html">更新了什么 →</a>' + r"\g<2>"),
-    ("路线页版本戳", rf'v{VER} 已发布', f"v{v} 已发布"),
-    ("路线页月份戳", rf'v{VER} · \d{{4}}-\d{{2}}', f"v{v} · {rel['release_date'][:7]}"),
-    ("对照表版本戳", rf'对比基于 v{VER}', f"对比基于 v{v}"),
-    ("JSON-LD 版本", r'("softwareVersion": ")[^"]+', r"\g<1>" + v),
-    ("JSON-LD 日期", r'("datePublished": ")[^"]+', r"\g<1>" + rel["release_date"]),
-]
-
-CHANGELOG_ONLY = [
-    ("更新日志页首", r'(<p class="cl-now-text"[^>]*>).*?(</p>)', r"\g<1>" + rel["release_note"] + r"\g<2>"),
-]
+PAGES = ROOT / 'pages'
+REPO = 'https://github.com/zmzai-cloud/zmzai-code'
+META = {
+    'index': ('让想法落地', 'macOS 上的中文 AI 编程工作台。用 Muzhi 登录，通过 Relay 选择模型，在本地项目里读代码、改文件、跑测试。'),
+    'why': ('功能介绍', '在 ZMZAI Code 工作台里阅读代码、修改文件并独立验证结果，了解数据如何在本机和模型服务间流转。'),
+    'features': ('快速上手', '下载安装 ZMZAI Code，登录 Muzhi 账号，选择模型和工作区，检查文件变更、测试结果，更新或回滚应用。'),
+    'roadmap': ('常见问题', '排查 ZMZAI Code 安装、登录、模型、工作区访问、任务超时和版本回滚问题。'),
+    'changelog': ('更新日志', '查看 ZMZAI Code 的当前版本、变更说明及历史发布记录。'),
+    'download': ('下载与安装', '下载 ZMZAI Code macOS Apple Silicon 调试版 ZIP，核对文件大小和 SHA-256，了解签名状态和安装步骤。'),
+    '404': ('页面未找到', '返回 ZMZAI Code 首页或查看安装指南。'),
+}
+ICON = '''<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'''
 
 
-def main() -> int:
-    total = {}
-
-    def apply(name: str, rules) -> None:
-        path = ROOT / name
-        text = path.read_text(encoding="utf-8")
-        original = text
-        for label, pattern, repl in rules:
-            text, n = re.subn(pattern, repl, text)
-            if n:
-                total[label] = total.get(label, 0) + n
-        if text != original:
-            path.write_text(text, encoding="utf-8")
-            print(f"  更新 {name}")
-
-    for name in PAGES:
-        apply(name, RULES)
-    apply(CHANGELOG, RULES[:2] + CHANGELOG_ONLY)
-
-    all_rules = RULES + CHANGELOG_ONLY
-    print("同步完成（release.json = v%s）：" % v)
-    for label in dict.fromkeys(r[0] for r in all_rules):
-        print(f"  {label:14} {total.get(label, 0)} 处")
-    missing = [r[0] for r in all_rules if total.get(r[0], 0) == 0]
-    if missing:
-        print("\n⚠ 以下锚点一次都没命中，检查 release.json 或页面结构是否改动：", file=sys.stderr)
-        for m in missing:
-            print(f"  - {m}", file=sys.stderr)
-        return 1
-    return 0
+def read(name):
+    return (PAGES / name).read_text(encoding='utf-8').strip()
 
 
-if __name__ == "__main__":
+def history():
+    for line in read('archive.txt').splitlines():
+        version, note = line.split(' ', 1)
+        anchor = version.replace('.', '-')
+        path = 'tree' if version == '0.10.0' else 'releases/tag'
+        yield (f'      <a id="v{anchor}" href="{REPO}/{path}/v{version}">'
+               f'<code>v{version}</code>{escape(note)}<span>↗</span></a>')
+
+
+def render():
+    rel = json.loads((ROOT / 'release.json').read_text(encoding='utf-8'))
+    version, site = rel['version'], rel['site_url']
+    filename = f'ZMZAI-Code-{version}-macOS-arm64.zip'
+    download = f'{rel["oss_base"]}/v{version}/{filename}'
+    layout = Template(read('layout.html'))
+    shared = dict(**rel, repo=REPO, tag=f'{REPO}/releases/tag/zmzai-code-v{version}',
+                  filename=filename, download=download, download_icon=ICON,
+                  bytes=f'{rel["size"]:,}', mb=f'{rel["size"] / 1e6:.1f}', history='\n'.join(history()))
+    shared['release_note'] = escape(rel['release_note'])
+    shared['artifact'] = Template(read('artifact.html')).substitute(**shared)
+    links = []
+    for key, (heading, desc) in META.items():
+        home = key == 'index'
+        title = 'ZMZAI Code · ' + heading if home else heading + ' · ZMZAI Code'
+        url = site + ('/' if home else f'/{key}.html')
+        if key == '404':
+            canonical = '<meta name="robots" content="noindex">'
+        else:
+            canonical = f'<link rel="canonical" href="{url}">'
+            links.append(f'  <url><loc>{url}</loc><lastmod>{rel["release_date"]}</lastmod></url>')
+        nav = []
+        for item, (label, _) in META.items():
+            if item in ('404', 'index', 'download'):
+                continue
+            active = ' aria-current="page"' if key == item else ''
+            nav.append(f'      <a href="/{item}.html"{active}>{label}</a>')
+        schema = ''
+        if home:
+            schema = '<script type="application/ld+json">\n' + json.dumps({
+                '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+                'name': 'ZMZAI Code', 'applicationCategory': 'DeveloperApplication',
+                'operatingSystem': 'macOS (Apple Silicon)', 'url': url, 'description': desc,
+                'softwareVersion': version, 'datePublished': rel['release_date'],
+                'downloadUrl': download, 'sameAs': [REPO],
+            }, indent=2, ensure_ascii=False) + '\n</script>'
+        yield f'{key}.html', layout.substitute(
+            **shared, title=title, description=desc, url=url, schema=schema, canonical=canonical,
+            nav='\n'.join(nav), active_home=' aria-current="page"' if home else '',
+            active_download=' aria-current="page"' if key == 'download' else '',
+            body=Template(read(f'{key}.html')).substitute(**shared)) + '\n'
+    yield 'sitemap.xml', '\n'.join(['<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', *links, '</urlset>', ''])
+    yield 'robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {site}/sitemap.xml\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--artifact', type=Path, help='从对应的发布 ZIP 写入校验值及大小')
+    args = parser.parse_args()
+    check = args.check
+    if args.artifact:
+        if check:
+            parser.error('--check 不能与 --artifact 同时使用')
+        data = ROOT / 'release.json'
+        rel = json.loads(data.read_text(encoding='utf-8'))
+        version = rel['version']
+        if args.artifact.name not in (f'ZMZAI-Code-{version}-macOS-arm64.zip',
+                                      f'Lectern-{version}-arm64-mac.zip'):
+            parser.error('包名与 release.json 中的当前版本不一致')
+        try:
+            with zipfile.ZipFile(args.artifact) as package:
+                info = plistlib.loads(package.read('Lectern.app/Contents/Info.plist'))
+        except (OSError, KeyError, zipfile.BadZipFile, plistlib.InvalidFileException):
+            parser.error('安装包不完整或缺少应用信息')
+        if info.get('CFBundleShortVersionString') != version or info.get('CFBundleDisplayName') != 'ZMZAI Code':
+            parser.error('应用版本或显示名与发布说明不一致')
+        with args.artifact.open('rb') as stream:
+            sha256 = hashlib.sha256()
+            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                sha256.update(chunk)
+            rel.update(sha256=sha256.hexdigest(), size=stream.tell())
+        data.write_text(json.dumps(rel, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    changed = False
+    for filename, result in render():
+        target = ROOT / filename
+        if target.exists() and target.read_text(encoding='utf-8') == result:
+            continue
+        changed = True
+        print('需要更新' if check else '更新', filename)
+        if not check:
+            target.write_text(result, encoding='utf-8')
+    return int(check and changed)
+
+
+if __name__ == '__main__':
     sys.exit(main())

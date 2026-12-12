@@ -1,185 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- 由 pages/ 与 release.json 生成。运行 python3 scripts/sync-version.py 更新。 -->
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roadmap · Lectern 桌面工作台</title>
-<meta name="description" content="方向收敛、节奏保守——每一项都先解决真实使用里绊脚的事，再谈宏大叙事。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题 · ZMZAI Code</title>
+<meta name="description" content="排查 ZMZAI Code 安装、登录、模型、工作区访问、任务超时和版本回滚问题。">
+<meta name="theme-color" content="#faf9f6">
 <link rel="canonical" href="https://lectern.zmzai.cloud/roadmap.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Lectern · 知末智云">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="Roadmap · Lectern 桌面工作台">
-<meta property="og:description" content="方向收敛、节奏保守——每一项都先解决真实使用里绊脚的事，再谈宏大叙事。">
+<meta property="og:site_name" content="ZMZAI Code">
+<meta property="og:title" content="常见问题 · ZMZAI Code">
+<meta property="og:description" content="排查 ZMZAI Code 安装、登录、模型、工作区访问、任务超时和版本回滚问题。">
 <meta property="og:url" content="https://lectern.zmzai.cloud/roadmap.html">
-<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png">
+<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roadmap · Lectern 桌面工作台">
-<meta name="twitter:description" content="方向收敛、节奏保守——每一项都先解决真实使用里绊脚的事。">
-<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/misans-regular.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/noto-serif-sc-700.woff2">
-<link rel="stylesheet" href="/theme.css?v=20261026b">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="/fonts/misans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css?v=20261212a">
+<script src="/theme.js?v=20261212a" defer></script>
+
 </head>
 <body>
-<a class="skip" href="#main">跳到内容</a>
-<nav>
-  <div class="wrap nav-inner">
-    <a class="lockup" href="index.html">
-      <img src="/logo.png" alt="zmzai" width="22" height="22" loading="eager" decoding="async">
-      <span class="lockup-word">ZMZAI<span class="lockup-sub">· Lectern</span></span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html#workflow">工作流</a>
-      <a href="index.html#features">特性</a>
-      <a href="features.html">功能说明</a>
-      <a href="why.html">优势</a>
-      <a href="roadmap.html" class="active" aria-current="page">路线</a>
-      <a href="index.html#ecosystem">生态</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://zmzai.cloud" target="_blank" rel="noopener">zmzai.cloud ↗</a>
-      <a class="nav-cta" href="index.html#download">下载 v0.18.0</a>
-    </div>
-      <button class="nav-burger" aria-label="菜单" aria-expanded="false" aria-controls="navLinks"><i></i></button>
-  </div>
-</nav>
-
-<header class="page-head" id="main">
-  <div class="wrap">
-    <div class="sec-eyebrow reveal in">Roadmap</div>
-    <h1 class="reveal in" data-delay="1">接下来往哪走。</h1>
-    <p class="sec-desc reveal in" data-delay="2">方向收敛、节奏保守——每一项都先解决真实使用里绊脚的事，再谈宏大叙事。</p>
-    <div class="page-timeline reveal" data-delay="3" aria-label="路线进度缩略">
-      <div class="ptl-track">
-        <span class="ptl-num ptl-now" style="--i:1">01</span>
-        <span class="ptl-num ptl-now" style="--i:2">02</span>
-        <span class="ptl-num ptl-now" style="--i:3">03</span>
-        <span class="ptl-num ptl-now" style="--i:4">04</span>
-        <span class="ptl-num ptl-now" style="--i:5">05</span>
-        <span class="ptl-num ptl-now" style="--i:6">06</span>
-        <span class="ptl-num ptl-now" style="--i:7">07</span>
-        <span class="ptl-num" style="--i:8">08</span>
-        <span class="ptl-num" style="--i:9">09</span>
-        <span class="ptl-num" style="--i:10">10</span>
-        <span class="ptl-num" style="--i:11">11</span>
-        <span class="ptl-num" style="--i:12">12</span>
-        <span class="ptl-num" style="--i:13">13</span>
-      </div>
-      <div class="ptl-meta">
-        <span class="ptl-bar"><i style="width:54%"></i></span>
-        <span class="ptl-text"><b>8 / 13</b> 已上线 · v0.18.0 已发布</span>
-      </div>
-    </div>
+<a class="skip" href="#main">跳到主要内容</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="33" height="33">ZMZAI Code</a>
+    <nav id="navLinks" aria-label="主导航">
+      <a href="/why.html">功能介绍</a>
+      <a href="/features.html">快速上手</a>
+      <a href="/roadmap.html" aria-current="page">常见问题</a>
+      <a href="/changelog.html">更新日志</a>
+      <a href="https://github.com/zmzai-cloud/zmzai-code">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="button small" href="/download.html">下载<span class="wide">调试版</span> ↓</a>
+    <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks" hidden><span></span><span></span></button>
   </div>
 </header>
-<section id="roadmap">
-  <div class="wrap">
-    
-    <div class="rm-grid reveal" data-delay="2">
-      <div class="rm-col">
-        <div class="rm-flag"><span class="rm-flag-tag">SHIPPED · 已上线</span><span class="rm-flag-num">08 / 08</span></div>
-        <h3>交付三关卡 + 生产链三线</h3>
-        <p>0.10 立起交付的信任关卡；0.11（R0 收口）把生产链的地基打进产品；0.12 把对话过程本身做成了可读的东西。</p>
-        <ul class="rm-items">
-          <li><b>任务隔离工作区</b><small>每任务独立 git worktree + CAS 整合 + journal——已上线（0.10），旧会话记录自动兼容导入</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>真浏览器验证</b><small>内置 Chromium 验收 + 分项证据 + 一次修复闭环——已上线（0.10）。后续改进：验证计划由 agent 智能生成的深度对接仍在打磨</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>桌面控制</b><small>macOS 辅助功能结构化操作 + 紧急停止——已上线（0.10），当前仅支持 macOS。后续改进：Windows 支持待真机验收后开放</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>子代理生产链路</b><small>并行派生 + 父任务自动等候验收 + 崩溃恢复不重放——已上线（0.11，R0）</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>Host 命令可靠性</b><small>独立 Host 单执行者 + 命令回执 + 启动对账——已上线（0.11，R0）</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>合并结果实检</b><small>对实际合并结果跑验证计划，组合失败不推进目标——已上线（0.11，R0）</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>会话流与子代理可见性</b><small>过程弱化成行、按轮次收拢「工作流程」；工作台「子代理」标签页实时跟随子会话转录；被挡下的一键续跑——已上线（0.12）</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-          <li><b>跨会话项目记忆</b><small>登录自动接通记忆服务，项目自动建库：新任务注入项目知识、交付后提炼候选待审、本地 outbox 可靠写入（幂等/对账不盲发）；可换绑 Agent 工作区知识库跨端共享——已上线（0.14）</small><i class="rm-li-bar"><i style="width:100%"></i></i></li>
-        </ul>
-      </div>
-      <div class="rm-col">
-        <div class="rm-flag"><span class="rm-flag-tag">NEXT · 接下来</span><span class="rm-flag-num">03 / 03</span></div>
-        <h3>把它养成长期伙伴</h3>
-        <p>会话不是用完即弃的草稿，是可以回去翻的资产。</p>
-        <ul class="rm-items">
-          <li><b>更新体验收尾</b><small>检查、下载、完整性校验与「下载后替换」已贯通（0.5.2 → 0.6.0 实测升级通过）；剩下的是签名——未签名前 macOS 需在 Finder 里手动替换，Windows 要过 SmartScreen</small><i class="rm-li-bar"><i style="width:55%"></i></i></li>
-          <li><b>离线可用收窄</b><small>会话编辑、审阅、命令面板完全离线可用；本地模型（Ollama）作后备推理源</small><i class="rm-li-bar"><i style="width:0%"></i></i></li>
-        </ul>
-      </div>
-      <div class="rm-col">
-        <div class="rm-flag"><span class="rm-flag-tag">LATER · 更远</span><span class="rm-flag-num">03 / 03</span></div>
-        <h3>让 loop 更省心</h3>
-        <p>更长的自主、更少的人工照看，仍守住「你说了算」的底线。</p>
-        <ul class="rm-items">
-          <li><b>长期运行会话</b><small>watchdog + 恢复机制成熟后，任务可跨天执行、随时回来接管，全程可审计</small><i class="rm-li-bar"><i style="width:0%"></i></i></li>
-          <li><b>生态协作桌面化</b><small>与 Plate 沙箱、Quill 团队工作台同链：本地执行 + 团队共享同一套会话格式</small><i class="rm-li-bar"><i style="width:0%"></i></i></li>
-          <li><b>对外发布收尾</b><small>Developer ID + 公证，去 Gatekeeper 拦路——这是公开分发给世界的最后一道工事</small><i class="rm-li-bar"><i style="width:0%"></i></i></li>
-        </ul>
-      </div>
-      <div class="rm-grid-foot">
-        <span><b>13</b> 项 · <b>8</b> 项核心能力已上线 · <b>5</b> 项后续计划</span>
-        <span class="rm-foot-meta">v0.18.0 · 2026-10</span>
-      </div>
-    </div>
+<main id="main">
+<div class="wrap inner prose" id="roadmap">
+  <h1>常见问题</h1>
+  <p class="lead">当前版本为 macOS 调试版。使用中遇到问题，可以先按以下步骤排查。</p>
+  <div class="faq" id="faq">
+    <details>
+      <summary>能在 Intel Mac 或 Windows 电脑上安装吗？</summary>
+      <p>当前下载只适用于 Apple Silicon Mac。旧版安装包与当前产品的功能和更新通道不同。</p>
+    </details>
+    <details>
+      <summary>macOS 拦截了首次打开，怎么办？</summary>
+      <p>当前调试包只有 ad-hoc 签名，尚未经 Apple Developer ID 签名和公证。先核对<a href="/download.html">官网来源和校验值</a>。如果设备要求已公证应用，请等待符合要求的版本。</p>
+    </details>
+    <details>
+      <summary>登录后为什么没有可用模型？</summary>
+      <p>确认网络正常，通过「账户与用量」检查余额，并确认账号有可用的 Relay 模型。登录过期时按提示重新登录。如果仍然为空，请记录时间和页面提示，反馈时遮住账号信息。</p>
+    </details>
+    <details>
+      <summary>工作区读取超时，或任务一直停在等待中？</summary>
+      <p>先查看是否有待确认的权限请求。核实项目目录可以正常访问、文件已下载到本机，并检查网络。停止当前任务后检查已写入的文件，再从出错的步骤重试。可使用单个文件的只读任务缩小问题范围。</p>
+    </details>
+    <details>
+      <summary>停止或回滚后，项目文件会恢复吗？</summary>
+      <p>停止任务会保留已完成的文件写入。应用菜单里的回滚只适用于应用版本。开始修改前先保留 Git 提交或项目备份。</p>
+    </details>
+    <details>
+      <summary>如何手动更新，或退回上一个版本？</summary>
+      <p>在应用菜单里选择「检查更新」，下载完成后点「重启并更新」。本机有上一版备份时，可使用「回滚上一版本」。参见<a href="/features.html#update">更新和回滚说明</a>。</p>
+    </details>
+    <details>
+      <summary>旧版会话会出现在新工作台里吗？</summary>
+      <p>历史会话不自动迁移。建议自行保留需要的旧数据和项目备份。</p>
+    </details>
   </div>
-</section>
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-eyebrow reveal">FAQ</div>
-    <h2 class="reveal" data-delay="1">常见问题。</h2>
-    <div class="faq-list reveal" data-delay="2">
-      <details class="faq">
-        <span class="faq-cat">安装</span><summary class="faq-q">macOS 提示「无法打开 Lectern」？</summary>
-        <div class="faq-a">
-          安装包是 ad-hoc 签名（未做开发者签名与公证），Gatekeeper 首次会拦截。<b>右键点「Lectern.app」→「打开」→ 确认</b>即可，仅此一次；仍被拦截时再在终端执行
-          <code>xattr -cr "/Applications/Lectern.app"</code>。
-        </div>
-      </details>
-      <details class="faq">
-        <span class="faq-cat">安装</span><summary class="faq-q">Windows 弹出「Windows 已保护你的电脑」？</summary>
-        <div class="faq-a">
-          同样因为未做代码签名，SmartScreen 首次会提示。点「更多信息」→「仍要运行」即可。安装器支持自定义安装目录与桌面快捷方式，zip 版解压即用、免安装。
-        </div>
-      </details>
-      <details class="faq">
-        <span class="faq-cat">数据</span><summary class="faq-q">数据存在哪里？</summary>
-        <div class="faq-a">
-          全部在你的磁盘上：会话库 <code>~/Library/Application Support/Lectern</code>（Windows 为 <code>%APPDATA%\Lectern</code>），审计库独立落盘为 <code>audit.db</code>。卸载应用不自动删除数据，需要手动清理。
-        </div>
-      </details>
-      <details class="faq">
-        <span class="faq-cat">更新</span><summary class="faq-q">以后怎么升级？</summary>
-        <div class="faq-a">
-          下载新版安装包覆盖安装即可升级，会话与配置都会保留；GitHub Release 与本站会第一时间同步最新版本。
-        </div>
-      </details>
-    </div>
-    <aside class="faq-side reveal">
-      <p class="faq-side-q">还在犹豫？</p>
-      <p class="faq-side-text">安装与运行环境是 FAQ 高频区。先在这里看完，下载后基本不再有坑。</p>
-      <a class="faq-side-link" href="index.html#download">跳过 FAQ，直接下载 <span class="arrow">→</span></a>
-    </aside>
-  </div>
-</section>
-<section class="sub-cta">
-  <div class="wrap">
-    <h2 class="reveal">先跑起来，再看它长大。</h2>
-    <p class="sec-desc reveal">路线图之外，当前版本已经值得一试。</p>
-    <div class="cta-actions reveal" data-delay="1">
-      <a class="btn btn-outline" href="index.html#download">返回下载 <span class="arrow">→</span></a>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>反馈问题</h2>
+    <p>在 GitHub 提交问题时，附上应用版本、macOS 版本、复现步骤、预期与实际结果。请移除日志和截图里的密钥、账号、私有路径及项目内容。</p>
+    <a class="link" href="https://github.com/zmzai-cloud/zmzai-code/issues">前往 GitHub Issues <span>↗</span></a>
+  </section>
+</div>
+</main>
 <footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">zmzai.cloud · 知末智云 · 知其末梢，智在云端</div>
-    <div class="foot-links">
-      <a href="https://zmzai.cloud" target="_blank" rel="noopener">Folio</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub</a>
-      <a href="changelog.html">更新日志</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v0.18.0" target="_blank" rel="noopener">v0.18.0</a>
-    </div>
+  <div class="wrap foot" id="ecosystem">
+    <a class="brand" href="/"><img src="/logo.png" width="26" height="26" alt="">ZMZAI Code</a>
+    <a href="/changelog.html">v1.0.0 · 调试版</a>
+    <a href="/roadmap.html#faq">常见问题</a>
+    <a href="https://github.com/zmzai-cloud/zmzai-code/issues">提交反馈 ↗</a>
+    <a href="https://zmzai.cloud">知末智云 ↗</a>
   </div>
 </footer>
-
-<script src="/theme.js?v=20261026b"></script>
 </body>
 </html>

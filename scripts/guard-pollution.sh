@@ -1,5 +1,5 @@
 #!/bin/sh
-# lectern-site pollution guard
+# ZMZAI Code 官网静态页面检查
 # ─────────────────────────────────────────────
 # 背景: lectern landing 的三个 HTML(index/why/roadmap)在 09-04 反复被「看不见的
 # 中间态」悄悄写回带 data-page-node-id 残留的版本(roadmap.html 11496 字节/88 处
@@ -19,7 +19,7 @@ set -e
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
 
-FILES="index.html why.html roadmap.html features.html"
+FILES="index.html why.html roadmap.html features.html changelog.html download.html 404.html"
 ONLINE="https://lectern.zmzai.cloud"
 
 check_one() {
@@ -60,7 +60,7 @@ case "${1:-check-fix}" in
     for f in $FILES; do
       if ! check_one "$f"; then viol=1; fi
     done
-    [ $viol -eq 0 ] && echo "  ✓ 三 HTML 干净(0 处 data-page-node-id)"
+    [ $viol -eq 0 ] && echo "  ✓ 所有页面干净(0 处 data-page-node-id)"
     exit $viol
     ;;
 
@@ -71,7 +71,7 @@ case "${1:-check-fix}" in
       if ! check_one "$f"; then viol=1; fi
     done
     if [ $viol -eq 0 ]; then
-      echo "  ✓ 三 HTML 干净,无需恢复"
+      echo "  ✓ 所有页面干净,无需恢复"
       exit 0
     fi
     echo "  尝试从线上自动拉回..."

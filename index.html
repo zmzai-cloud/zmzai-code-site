@@ -1,417 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- 由 pages/ 与 release.json 生成。运行 python3 scripts/sync-version.py 更新。 -->
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lectern · 桌面 Agent 工作台 · 知末智云</title>
-<meta name="description" content="本地运行 agent loop 的 Electron 桌面工作台。子代理并行、独立 Host 执行、合并结果实检、断点续传与权限审计——与 Quill、Folio 同一设计系统。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZMZAI Code · 让想法落地</title>
+<meta name="description" content="macOS 上的中文 AI 编程工作台。用 Muzhi 登录，通过 Relay 选择模型，在本地项目里读代码、改文件、跑测试。">
+<meta name="theme-color" content="#faf9f6">
 <link rel="canonical" href="https://lectern.zmzai.cloud/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Lectern · 知末智云">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="Lectern · 桌面 Agent 工作台">
-<meta property="og:description" content="本地运行 agent loop：子代理并行探索、独立 Host 执行、合并前真跑验证，会话与审计全在你自己的磁盘上。">
+<meta property="og:site_name" content="ZMZAI Code">
+<meta property="og:title" content="ZMZAI Code · 让想法落地">
+<meta property="og:description" content="macOS 上的中文 AI 编程工作台。用 Muzhi 登录，通过 Relay 选择模型，在本地项目里读代码、改文件、跑测试。">
 <meta property="og:url" content="https://lectern.zmzai.cloud/">
-<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png">
+<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lectern · 桌面 Agent 工作台">
-<meta name="twitter:description" content="本地运行 agent loop：子代理并行探索、独立 Host 执行、合并前真跑验证。">
-<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png">
-<meta name="theme-color" content="#0E0F13">
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/misans-regular.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/noto-serif-sc-700.woff2">
-<link rel="stylesheet" href="/theme.css?v=20261026b">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="/fonts/misans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css?v=20261212a">
+<script src="/theme.js?v=20261212a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Lectern",
+  "name": "ZMZAI Code",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS 14+ (Apple Silicon), Windows 10 1809+ (x64)",
+  "operatingSystem": "macOS (Apple Silicon)",
   "url": "https://lectern.zmzai.cloud/",
-  "description": "本地运行 agent loop 的 Electron 桌面工作台：子代理并行、独立 Host 执行、合并结果实检。",
-  "softwareVersion": "0.18.0",
-  "datePublished": "2026-10-26",
-  "downloadUrl": "https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-arm64.dmg",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-  "sameAs": ["https://github.com/zmzai-cloud/zmzai-lectern"]
+  "description": "macOS 上的中文 AI 编程工作台。用 Muzhi 登录，通过 Relay 选择模型，在本地项目里读代码、改文件、跑测试。",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-12",
+  "downloadUrl": "https://zmzai.oss-cn-beijing.aliyuncs.com/releases/zmzai-code/v1.0.0/ZMZAI-Code-1.0.0-macOS-arm64.zip",
+  "sameAs": [
+    "https://github.com/zmzai-cloud/zmzai-code"
+  ]
 }
 </script>
 </head>
 <body>
-<a class="skip" href="#main">跳到内容</a>
-<nav>
-  <div class="wrap nav-inner">
-    <a class="lockup" href="index.html" aria-current="page">
-      <img src="/logo.png" alt="zmzai" width="22" height="22" loading="eager" decoding="async">
-      <span class="lockup-word">ZMZAI<span class="lockup-sub">· Lectern</span></span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#workflow">工作流</a>
-      <a href="#features">特性</a>
-      <a href="features.html">功能说明</a>
-      <a href="why.html">优势</a>
-      <a href="roadmap.html">路线</a>
-      <a href="#ecosystem">生态</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://zmzai.cloud" target="_blank" rel="noopener">zmzai.cloud ↗</a>
-      <a class="nav-cta" href="#download">下载 v0.18.0</a>
-    </div>
-      <button class="nav-burger" aria-label="菜单" aria-expanded="false" aria-controls="navLinks"><i></i></button>
-  </div>
-</nav>
-
-<header class="hero" id="main">
-  <div class="hero-stage band-dark">
-    <div class="wrap hero-grid">
-      <div>
-        <a class="release-pill reveal in" href="changelog.html"><span class="pill-dot" aria-hidden="true"></span>v0.18.0 · 更新日志</a>
-        <h1 class="reveal in" data-delay="1">桌面级 Agent<br>工作台<em>。</em></h1>
-        <p class="hero-desc reveal in" data-delay="2">读代码、改项目、跑测试，复杂任务派<span class="nb"><b>子代理</b>并行</span>。每个任务<span class="nb">独立工作区</span>，合并结果<b>真跑验证</b>。</p>
-        <div class="hero-actions reveal in" data-delay="3">
-          <a class="btn btn-solid" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-arm64-mac.zip">下载 macOS <span class="arrow">→</span></a>
-          <a class="btn btn-outline" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-Setup-0.18.0.exe">下载 Windows</a>
-        </div>
-        <p class="hero-meta reveal in" data-delay="3">macOS 14+ · Apple Silicon / Windows 10 1809+ · x64</p>
-        <p class="hero-evidence reveal in" data-delay="3">源码开放 · 本地执行 · 数据不离开电脑</p>
-      </div>
-      <div class="workbench-scene reveal in" data-delay="1" aria-label="Lectern 工作台：会话、任务执行、文件变更和测试结果">
-        <div class="wb">
-          <div class="wb-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wb-title">lectern · client-reconnect</span><span class="wb-status" id="status"><i aria-hidden="true"></i><span id="statusText">running</span></span></div>
-          <div class="wb-body">
-            <aside class="wb-side"><div class="side-brand">LECTERN</div><div class="side-new">＋ 新会话</div><div class="side-cap">今天</div><div class="side-item on">连接逻辑重构</div><div class="side-item">发布前检查</div><div class="side-cap">上周</div><div class="side-item">设计审阅</div></aside>
-            <div class="wb-main"><div class="session-meta">coding session · <span id="clock">00:13:24</span></div><div class="msg msg-user" id="msgUser"></div><div class="msg msg-agent" id="msgAgent"></div><div class="edit-block" id="editBlock"><div><span class="edit-tag">edit</span>&nbsp;<span class="edit-path">lib/client.ts</span></div><div class="edit-diff" id="editDiff"></div></div><div class="composer"><span>继续输入任务…</span><i>⏎</i></div></div>
-            <aside class="wb-changes"><div class="ch-cap">CHANGES</div><div class="ch-item" id="ch1"><span class="plus">+</span>client.ts</div><div class="ch-item" id="ch2"><span class="plus">+</span>retry.ts</div><div class="ch-tests" id="tests"></div></aside>
-          </div>
-          <div class="wb-foot">
-            <button class="pp" id="pp" aria-label="播放 / 暂停"><svg id="ppIcon" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="3" height="8"/><rect x="6" y="1" width="3" height="8"/></svg></button>
-            <div class="track" id="track" role="slider" aria-label="会话时间轴，可拖动回卷"><div class="track-fill" id="fill"></div><i class="tick" style="left:16%"></i><i class="tick" style="left:40%"></i><i class="tick" style="left:66%"></i><div class="head" id="head"></div></div>
-            <span class="tclock" id="tclock">00:00 / 00:09</span>
-          </div>
-        </div>
-        <div class="scene-orbit" aria-hidden="true"></div>
-      </div>
-    </div>
+<a class="skip" href="#main">跳到主要内容</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/" aria-current="page"><img src="/logo.png" alt="" width="33" height="33">ZMZAI Code</a>
+    <nav id="navLinks" aria-label="主导航">
+      <a href="/why.html">功能介绍</a>
+      <a href="/features.html">快速上手</a>
+      <a href="/roadmap.html">常见问题</a>
+      <a href="/changelog.html">更新日志</a>
+      <a href="https://github.com/zmzai-cloud/zmzai-code">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="button small" href="/download.html">下载<span class="wide">调试版</span> ↓</a>
+    <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks" hidden><span></span><span></span></button>
   </div>
 </header>
-<section id="loop" class="loop">
-  <span id="v11" class="anchor-legacy" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sec-eyebrow reveal">How it works</div>
-    <h2 class="reveal" data-delay="1">从一句话，<em>到可合并的改动。</em></h2>
-    <p class="loop-flow reveal" data-delay="2" aria-hidden="true"><span>派任务</span><i></i><span>审改动</span><i></i><span>验结果</span></p>
-    <div class="loop-grid reveal" data-delay="3">
-      <a class="loop-card" href="features.html#f-subagents">
-        <span class="loop-no">01</span>
-        <h3>派任务</h3>
-        <p>一句话交代目标，Agent 在独立工作区里读代码、改文件、跑测试；复杂任务可派只读子代理并行探索。</p>
-        <span class="loop-tags">worktree · subagents</span>
-      </a>
-      <a class="loop-card" href="features.html#f-diff">
-        <span class="loop-no">02</span>
-        <h3>审改动</h3>
-        <p>每处写盘与命令先过权限，Diff 实时进右侧看板；不满意可拖时间轴回卷，从任意一轮重来。</p>
-        <span class="loop-tags">diff · rewind · audit</span>
-      </a>
-      <a class="loop-card" href="features.html#f-verify">
-        <span class="loop-no">03</span>
-        <h3>验结果</h3>
-        <p>合并前对实际合并出的代码真跑验证；失败则分支一动不动，证据绑定 commit 指纹。</p>
-        <span class="loop-tags">verify merge · receipt</span>
-      </a>
+<main id="main">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <a class="kicker" href="/changelog.html"><span class="dot"></span> v1.0.0 · macOS 调试版 <span aria-hidden="true">↗</span></a>
+      <h1>让想法落地<span>。</span></h1>
+      <p>把项目交给 ZMZAI Code。用中文说出需求，<br class="wide">让 AI 读代码、改文件、跑测试。</p>
+      <div class="actions">
+        <a class="button primary" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/zmzai-code/v1.0.0/ZMZAI-Code-1.0.0-macOS-arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 下载 macOS 版</a>
+        <a class="link" href="/features.html">快速上手 <span>→</span></a>
+      </div>
+      <p class="caption">仅支持 Apple Silicon · 未经 Apple 公证</p>
     </div>
-  </div>
-</section>
-<section id="features" class="band-dark">
-
-  <div class="wrap">
-    <div class="sec-eyebrow reveal">Foundation</div>
-    <h2 class="reveal" data-delay="1">看得见，<span class="nb">续得上</span>，退得回。</h2>
-    <p class="sec-desc reveal" data-delay="2">生产链之下，是长期打磨的基本面：执行过程全程可见、断线可续、会话可回卷、每次写盘与命令都有审计。每一项到底怎么用，见 <a href="features.html" style="border-bottom:1px solid var(--color-line-strong)">功能说明</a>。</p>
-    <div class="foundation-grid reveal" data-delay="2">
-      <a class="foundation-card" href="features.html#f-rewind">
-        <span class="foundation-no">01</span>
-        <h3>会话回卷</h3>
-        <span class="foundation-tag">rewind · truncate-from</span>
-        <p>拖时间轴回到任意一轮之前，从那里重新出发，被切掉的消息不会复活。</p>
-        <span class="foundation-more">了解更多 <span class="arrow">→</span></span>
-      </a>
-      <a class="foundation-card" href="features.html#f-resume">
-        <span class="foundation-no">02</span>
-        <h3>断点续传</h3>
-        <span class="foundation-tag">sse resume · reconnect</span>
-        <p>断线、休眠、切代理都不重来——事件从断点重放，画面接着刚才走。</p>
-        <span class="foundation-more">了解更多 <span class="arrow">→</span></span>
-      </a>
-      <a class="foundation-card" href="features.html#f-diff">
-        <span class="foundation-no">03</span>
-        <h3>Diff 审阅</h3>
-        <span class="foundation-tag">shiki highlight</span>
-        <p>右侧看板实时列出本轮触碰的文件与逐行变更，明暗主题跟随系统。</p>
-        <span class="foundation-more">了解更多 <span class="arrow">→</span></span>
-      </a>
-      <a class="foundation-card" href="features.html#f-audit">
-        <span class="foundation-no">04</span>
-        <h3>权限审计</h3>
-        <span class="foundation-tag">audit.db</span>
-        <p>每次写盘与命令执行单独记账，三种授权来源分开，事后可查可核。</p>
-        <span class="foundation-more">了解更多 <span class="arrow">→</span></span>
-      </a>
-    </div>
-  </div>
-</section>
-<section id="workflow">
-  <div class="wrap">
-    <div class="sec-eyebrow reveal">Workflow</div>
-    <h2 class="reveal" data-delay="1">三步，一个本地循环。</h2>
-    <p class="sec-desc reveal" data-delay="2">从装好到提交，没有云端排队，也没有浏览器标签页——三步都在你自己的机器上。</p>
-    <div class="flow-grid reveal" data-delay="2">
-      <div class="flow-step">
-        <div class="flow-vignette" aria-hidden="true">
-          <div class="install-box">
-            <div class="install-file"><b>Lectern-0.18.0-arm64.dmg</b><span>112 MB</span></div>
-            <span class="install-bar"><i></i></span>
-            <span class="install-done">下载完成 · 拖入 Applications</span>
+    <figure id="workflow">
+      <div class="scene">
+        <div class="titlebar"><span class="dots" aria-hidden="true"></span><span>desktop-lifecycle.mjs</span><span class="check">已完成</span></div>
+        <div class="task">
+          <div class="ask">退出时如果报错，把原始异常交给回调。<br>补上回归测试，再跑一遍。</div>
+          <div class="answer"><img alt="" src="/logo.png" width="24" height="24"><strong>ZMZAI Code</strong><span>已编辑 2 个文件</span></div>
+          <p>增加了可选的 <code>onError</code> 回调，未传入时保留原有日志。</p>
+          <div class="trace" data-panels>
+            <div class="tabs" aria-label="查看实测记录" hidden>
+              <button type="button" aria-controls="changes">代码变更</button>
+              <button type="button" aria-controls="tests">测试结果</button>
+            </div>
+            <div id="changes">
+              <code>desktop-lifecycle.mjs <span>+3</span> <del>−2</del></code>
+              <pre class="diff"><span>  } catch (error) {</span><ins>+   if (onError) onError(error);</ins><ins>+   else console.error('退出收尾失败：', error.message);</ins><span>  } finally { exit(); }</span></pre>
+            </div>
+            <div id="tests">
+              <code>node --test <span>4/4 通过</span></code>
+              <pre class="output">✓ 并发退出时只清理一次
+✓ 更新失败时仍能退出
+✓ 回调收到原始异常
+✓ 回调抛错时仍保证退出</pre>
+            </div>
           </div>
         </div>
-        <div class="flow-no">01</div>
-        <div class="flow-name">装好<small class="flow-tag">download · install</small></div>
-        <p>挑一个平台下载，拖进 Applications 就能用。不需要装运行时，也不需要连服务器。</p>
-        <div class="flow-actions">
-          <a class="btn btn-solid flow-cta" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-arm64.dmg">下载 macOS</a>
-          <a class="flow-alt" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-Setup-0.18.0.exe">Windows .exe</a>
-        </div>
       </div>
-      <div class="flow-step">
-        <div class="flow-vignette" aria-hidden="true"><div class="prompt-box"><span>你</span><br>重构客户端的重连逻辑，跑通测试后提交。</div><span class="prompt-send">发送　↵</span></div>
-        <div class="flow-no">02</div>
-        <div class="flow-name">交代任务<small class="flow-tag">prompt · natural language</small></div>
-        <p>打开一个项目目录，用一句话说清目标与验收标准。要改哪个文件、跑什么命令、按什么标准收尾，一次说清。</p>
-      </div>
-      <div class="flow-step">
-        <div class="flow-vignette" aria-hidden="true"><div class="diff-vignette"><span class="minus">− return 1000;</span><br><span class="plus">+ return Math.min(1000 * 2 ** attempt, 15000);</span><br><br><em>✓ 14 tests passed</em></div></div>
-        <div class="flow-no">03</div>
-        <div class="flow-name">审阅落地<small class="flow-tag">diff · review · commit</small></div>
-        <p>看 diff、跑测试、决定是否提交；不满意就回卷到任意一轮之前重来。机器不替你拍板。</p>
-      </div>
+      <figcaption><span>实测摘录 · 退出异常处理</span><span class="passed">✓ 4 项测试通过</span></figcaption>
+    </figure>
+  </div>
+</div>
+<section class="wrap prompts" id="features">
+  <span id="loop"></span><span id="v11"></span>
+  <div class="heading">
+    <h2>从一个小任务开始。</h2>
+    <p>选好项目目录，复制一句到工作台试试。</p>
+  </div>
+  <div class="examples">
+    <article>
+      <div class="num">01</div><h3>读懂项目</h3>
+      <p id="read">先不要改文件。找到应用入口，沿调用链解释启动过程，列出关键文件和对应行号。</p>
+      <button class="copy" type="button" data-copy="read" hidden>复制任务</button>
+    </article>
+    <article>
+      <div class="num">02</div><h3>修复一个问题</h3>
+      <p id="fix">运行现有测试，复现第一个失败用例。只修改相关代码，再运行这个用例并说明修改原因。</p>
+      <button class="copy" type="button" data-copy="fix" hidden>复制任务</button>
+    </article>
+    <article>
+      <div class="num">03</div><h3>检查改动</h3>
+      <p id="verify">审查当前 Git 差异，找出可能引起回归的改动。列出复现步骤和建议补充的测试，暂时不要修改文件。</p>
+      <button class="copy" type="button" data-copy="verify" hidden>复制任务</button>
+    </article>
+  </div>
+</section>
+<section class="download" id="download">
+  <div class="wrap download-grid">
+    <div>
+      <span class="kicker">v1.0.0 &nbsp; / &nbsp; 2026-12-12</span>
+      <h2>下载 ZMZAI Code</h2>
+      <p>需要 Muzhi 账号和可用的 Relay 模型。使用模型会产生用量。</p>
+      <p>调试版采用 ad-hoc 签名，未经 Apple Developer ID 签名和公证，macOS 可能阻止首次打开。</p>
+      <a class="link" href="/download.html">安装与校验说明 <span>→</span></a>
+    </div>
+<div class="artifact">
+      <a class="button primary" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/zmzai-code/v1.0.0/ZMZAI-Code-1.0.0-macOS-arm64.zip"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> 下载 macOS 调试版</a>
+      <p class="caption">Apple Silicon · ZIP · 315.8 MB</p>
+      <a href="https://github.com/zmzai-cloud/zmzai-code/releases/tag/zmzai-code-v1.0.0">在 GitHub 查看发布说明 ↗</a>
+      <details><summary>核对 SHA-256 校验值</summary><code id="checksum">cbb163da8af3a9a017e46cc7f323b9c5b5a914b3112c34715710f3d28b36af4f</code><button type="button" class="copy" data-copy="checksum" hidden>复制校验值</button></details>
     </div>
   </div>
 </section>
-<section id="download" class="band-dark">
-  <div class="wrap">
-    <div class="sec-eyebrow reveal">Download</div>
-    <h2 class="reveal" data-delay="1">挑一个平台装起来。</h2>
-    <p class="dl-release reveal" data-delay="1">v0.18.0 · 2026-10-26 · <a href="changelog.html">更新了什么 →</a></p>
-    <div class="dl-table reveal" data-delay="2">
-      <div class="dl-row">
-        <div class="dl-os"><b>macOS</b><small>Apple Silicon · 14+ · v0.18.0</small></div>
-        <div class="dl-links">
-          <a class="mono" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-arm64.dmg">.dmg · 安装镜像</a>
-          <a class="mono" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-arm64-mac.zip">.zip · 便携版</a>
-          <a class="mono" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/SHA256SUMS.txt">SHA256</a>
-        </div>
-      </div>
-      <div class="dl-row">
-        <div class="dl-os"><b>Windows</b><small>x64 · 10 1809+ · v0.18.0</small></div>
-        <div class="dl-links">
-          <a class="mono" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-Setup-0.18.0.exe">.exe · 安装版</a>
-          <a class="mono" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-win.zip">.zip · 便携版</a>
-          <a class="mono" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/SHA256SUMS.txt">SHA256</a>
-        </div>
-      </div>
-      <div class="dl-row">
-        <div class="dl-os"><b>源码运行</b><small>node 22.13+ · pnpm</small></div>
-        <div class="dl-links">
-          <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a href="https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v0.18.0" target="_blank" rel="noopener">Release Notes</a>
-        </div>
-      </div>
-    </div>
-    <p class="dl-note reveal" data-delay="2">
-      Apple Silicon 选 .dmg；Intel Mac 暂不支持；Windows 10 1809 以下请升级。校验下载包：<code>shasum -a 256 文件名</code>（Windows 可用 <code>certutil -hashfile 文件名 SHA256</code>）。
-    </p>
-    <p class="dl-fine reveal" data-delay="2">
-      macOS 包未做开发者签名与公证，Windows 包未做代码签名，首次打开可能被系统拦截；处理方式见<a href="roadmap.html#faq">常见问题</a>。更新后会话与设置保留。
-    </p>
-  </div>
-</section>
-<section id="ecosystem">
-  <div class="wrap">
-    <div class="sec-eyebrow reveal">Ecosystem</div>
-    <h2 class="reveal" data-delay="1">知末智云的一件工程。</h2>
-    <p class="sec-desc reveal" data-delay="2">
-      Lectern 是 zmzai.cloud 生态的桌面端入口——同一套设计系统、同一套账号与语义图标，
-      与生态里其余工程互通。完整索引见 <a href="https://zmzai.cloud" target="_blank" rel="noopener" style="border-bottom:1px solid var(--color-line-strong)">zmzai.cloud</a>。
-    </p>
-    <div class="eco-grid">
-      <div class="eco-row">
-        <div class="eco-name"><b>Lectern</b><span>桌面工作台</span></div>
-        <span class="eco-here">● 你在这里</span>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>Folio</b><span>门户 · Cloud</span></div>
-        <a class="eco-link" href="https://zmzai.cloud" target="_blank" rel="noopener">zmzai.cloud ↗</a>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>Quill</b><span>Agent 工作台</span></div>
-        <a class="eco-link" href="https://agent.zmzai.cloud/quill" target="_blank" rel="noopener">agent.zmzai.cloud ↗</a>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>Margin</b><span>模型中继</span></div>
-        <a class="eco-link" href="https://relay.zmzai.cloud" target="_blank" rel="noopener">relay.zmzai.cloud ↗</a>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>Plate</b><span>代码沙箱</span></div>
-        <a class="eco-link" href="https://sandbox.zmzai.cloud" target="_blank" rel="noopener">sandbox.zmzai.cloud ↗</a>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>Index</b><span>收件箱 · WorkOS</span></div>
-        <a class="eco-link" href="https://workos.zmzai.cloud" target="_blank" rel="noopener">workos.zmzai.cloud ↗</a>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>Tome</b><span>记忆中心</span></div>
-        <a class="eco-link" href="https://memory.zmzai.cloud" target="_blank" rel="noopener">memory.zmzai.cloud ↗</a>
-      </div>
-      <div class="eco-row">
-        <div class="eco-name"><b>muzhi</b><span>内容站 · 牧之</span></div>
-        <a class="eco-link" href="https://muzhi.zmzai.cloud" target="_blank" rel="noopener">muzhi.zmzai.cloud ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="cta band-dark">
-  <div class="wrap cta-block reveal">
-    <h2>下载即用，数据归你。</h2>
-    <p class="sec-desc">macOS 与 Windows 双平台，本地运行，数据归你。下载即用，五分钟进入第一个会话。</p>
-    <div class="cta-actions">
-      <a class="btn btn-solid" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-0.18.0-arm64-mac.zip">
-        下载 macOS <span class="arrow">→</span>
-      </a>
-      <a class="btn btn-outline" href="https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness/v0.18.0/Lectern-Setup-0.18.0.exe">下载 Windows</a>
-    </div>
-    <p class="cta-meta">v0.18.0 · Apple Silicon / Windows x64 · 会话数据全程本地</p>
-  </div>
-</section>
+</main>
 <footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">zmzai.cloud · 知末智云 · 知其末梢，智在云端</div>
-    <div class="foot-links">
-      <a href="https://zmzai.cloud" target="_blank" rel="noopener">Folio</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub</a>
-      <a href="changelog.html">更新日志</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v0.18.0" target="_blank" rel="noopener">v0.18.0</a>
-    </div>
+  <div class="wrap foot" id="ecosystem">
+    <a class="brand" href="/"><img src="/logo.png" width="26" height="26" alt="">ZMZAI Code</a>
+    <a href="/changelog.html">v1.0.0 · 调试版</a>
+    <a href="/roadmap.html#faq">常见问题</a>
+    <a href="https://github.com/zmzai-cloud/zmzai-code/issues">提交反馈 ↗</a>
+    <a href="https://zmzai.cloud">知末智云 ↗</a>
   </div>
 </footer>
-
-<script src="/theme.js?v=20261026b"></script>
-<script>
-/* hero 活工作台：单一时间轴 T∈[0,100] 驱动回放 + rewind 拖动(与 lectern rewind 能力同构) */
-(function () {
-  var DUR = 9000;
-  var msgUser = document.getElementById('msgUser');
-  var msgAgent = document.getElementById('msgAgent');
-  var editBlock = document.getElementById('editBlock');
-  var editDiff = document.getElementById('editDiff');
-  var ch1 = document.getElementById('ch1');
-  var ch2 = document.getElementById('ch2');
-  var tests = document.getElementById('tests');
-  var statusEl = document.getElementById('status');
-  var statusText = document.getElementById('statusText');
-  var clock = document.getElementById('clock');
-  var fill = document.getElementById('fill');
-  var head = document.getElementById('head');
-  var track = document.getElementById('track');
-  var pp = document.getElementById('pp');
-  var ppIcon = document.getElementById('ppIcon');
-  var tclock = document.getElementById('tclock');
-  var USER = '重构客户端的重连逻辑，跑通测试后提交。';
-  var AGENT_PREFIX = '<b>Agent</b> ';
-  var AGENT_BODY = '我会先阅读事件订阅与退避逻辑，再提出最小修改。';
-  var DIFF = 'backoff 1s → 15s · 3 failures → offline';
-  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
-  function typed(el, text, t, a, b) {
-    var n = Math.round(seg(t, a, b) * text.length);
-    if (n <= 0) { el.textContent = ''; return false; }
-    var done = n >= text.length;
-    el.textContent = text.slice(0, n) + (done ? '' : '▌');
-    return true;
-  }
-  function appear(el, t, a, b) {
-    var p = seg(t, a, b);
-    el.style.opacity = p;
-    el.style.transform = 'translateY(' + ((1 - p) * 8).toFixed(1) + 'px)';
-    return p > 0.01;
-  }
-  function render(t) {
-    var showUser = typed(msgUser, USER, t, 2, 14);
-    msgUser.style.opacity = showUser ? 1 : 0;
-    var showAgent = false;
-    if (t >= 18) {
-      var n = Math.round(seg(t, 18, 36) * AGENT_BODY.length);
-      msgAgent.innerHTML = AGENT_PREFIX + AGENT_BODY.slice(0, n) + (n < AGENT_BODY.length ? '▌' : '');
-      showAgent = true;
-    }
-    msgAgent.style.opacity = showAgent ? 1 : 0;
-    var showEdit = appear(editBlock, t, 40, 44);
-    if (showEdit) {
-      var dn = Math.round(seg(t, 44, 52) * DIFF.length);
-      editDiff.textContent = DIFF.slice(0, dn) + (dn < DIFF.length && dn > 0 ? '▌' : '');
-    }
-    appear(ch1, t, 56, 59);
-    appear(ch2, t, 61, 64);
-    var tn = Math.floor(seg(t, 66, 84) * 14 + 0.0001);
-    tests.textContent = tn > 0 ? '✓ ' + tn + ' tests passed' : '';
-    var total = 13 * 60 + 24 + Math.round(t / 100 * 9);
-    var mm = Math.floor(total / 60), ss = total % 60;
-    clock.textContent = '00:' + (mm < 10 ? '0' + mm : mm) + ':' + (ss < 10 ? '0' + ss : ss);
-    fill.style.width = t + '%';
-    head.style.left = t + '%';
-    var sec = Math.round(t / 100 * 9);
-    tclock.textContent = '00:0' + sec + ' / 00:09';
-  }
-  window.LecternTimeline({
-    track: track, button: pp, icon: ppIcon, duration: DUR,
-    render: function (value, playing) {
-      render(value);
-      statusEl.classList.toggle('rewound', !playing && value < 100);
-      statusText.textContent = playing ? 'running' : value >= 100 ? 'completed' : 'paused';
-    }
-  });
-})();
-</script>
-<script>
-/* 面板 3D 倾斜跟随：仅精指针设备且非 reduce 时启用；幅度 ≤2°，离开回正 */
-(function () {
-  var scene = document.querySelector('.workbench-scene');
-  var panel = scene && scene.querySelector('.wb');
-  if (!scene || !panel) return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var raf = null, rx = 0, ry = 0;
-  function apply() {
-    panel.style.transform = 'perspective(1200px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-    raf = null;
-  }
-  scene.addEventListener('pointermove', function (e) {
-    var r = scene.getBoundingClientRect();
-    ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
-    rx = -((e.clientY - r.top) / r.height - 0.5) * 3;
-    if (raf === null) raf = requestAnimationFrame(apply);
-  });
-  scene.addEventListener('pointerleave', function () {
-    rx = 0; ry = 0;
-    panel.style.transition = 'transform 600ms cubic-bezier(0.16, 1, 0.3, 1)';
-    apply();
-    setTimeout(function () { panel.style.transition = ''; }, 600);
-  });
-})();
-</script>
 </body>
 </html>

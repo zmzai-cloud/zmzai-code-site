@@ -1,0 +1,78 @@
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <a class="kicker" href="/changelog.html"><span class="dot"></span> v${version} · macOS 调试版 <span aria-hidden="true">↗</span></a>
+      <h1>让想法落地<span>。</span></h1>
+      <p>把项目交给 ZMZAI Code。用中文说出需求，<br class="wide">让 AI 读代码、改文件、跑测试。</p>
+      <div class="actions">
+        <a class="button primary" href="${download}">${download_icon} 下载 macOS 版</a>
+        <a class="link" href="/features.html">快速上手 <span>→</span></a>
+      </div>
+      <p class="caption">仅支持 Apple Silicon · 未经 Apple 公证</p>
+    </div>
+    <figure id="workflow">
+      <div class="scene">
+        <div class="titlebar"><span class="dots" aria-hidden="true"></span><span>desktop-lifecycle.mjs</span><span class="check">已完成</span></div>
+        <div class="task">
+          <div class="ask">退出时如果报错，把原始异常交给回调。<br>补上回归测试，再跑一遍。</div>
+          <div class="answer"><img alt="" src="/logo.png" width="24" height="24"><strong>ZMZAI Code</strong><span>已编辑 2 个文件</span></div>
+          <p>增加了可选的 <code>onError</code> 回调，未传入时保留原有日志。</p>
+          <div class="trace" data-panels>
+            <div class="tabs" aria-label="查看实测记录" hidden>
+              <button type="button" aria-controls="changes">代码变更</button>
+              <button type="button" aria-controls="tests">测试结果</button>
+            </div>
+            <div id="changes">
+              <code>desktop-lifecycle.mjs <span>+3</span> <del>−2</del></code>
+              <pre class="diff"><span>  } catch (error) {</span><ins>+   if (onError) onError(error);</ins><ins>+   else console.error('退出收尾失败：', error.message);</ins><span>  } finally { exit(); }</span></pre>
+            </div>
+            <div id="tests">
+              <code>node --test <span>4/4 通过</span></code>
+              <pre class="output">✓ 并发退出时只清理一次
+✓ 更新失败时仍能退出
+✓ 回调收到原始异常
+✓ 回调抛错时仍保证退出</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption><span>实测摘录 · 退出异常处理</span><span class="passed">✓ 4 项测试通过</span></figcaption>
+    </figure>
+  </div>
+</div>
+<section class="wrap prompts" id="features">
+  <span id="loop"></span><span id="v11"></span>
+  <div class="heading">
+    <h2>从一个小任务开始。</h2>
+    <p>选好项目目录，复制一句到工作台试试。</p>
+  </div>
+  <div class="examples">
+    <article>
+      <div class="num">01</div><h3>读懂项目</h3>
+      <p id="read">先不要改文件。找到应用入口，沿调用链解释启动过程，列出关键文件和对应行号。</p>
+      <button class="copy" type="button" data-copy="read" hidden>复制任务</button>
+    </article>
+    <article>
+      <div class="num">02</div><h3>修复一个问题</h3>
+      <p id="fix">运行现有测试，复现第一个失败用例。只修改相关代码，再运行这个用例并说明修改原因。</p>
+      <button class="copy" type="button" data-copy="fix" hidden>复制任务</button>
+    </article>
+    <article>
+      <div class="num">03</div><h3>检查改动</h3>
+      <p id="verify">审查当前 Git 差异，找出可能引起回归的改动。列出复现步骤和建议补充的测试，暂时不要修改文件。</p>
+      <button class="copy" type="button" data-copy="verify" hidden>复制任务</button>
+    </article>
+  </div>
+</section>
+<section class="download" id="download">
+  <div class="wrap download-grid">
+    <div>
+      <span class="kicker">v${version} &nbsp; / &nbsp; ${release_date}</span>
+      <h2>下载 ZMZAI Code</h2>
+      <p>需要 Muzhi 账号和可用的 Relay 模型。使用模型会产生用量。</p>
+      <p>调试版采用 ad-hoc 签名，未经 Apple Developer ID 签名和公证，macOS 可能阻止首次打开。</p>
+      <a class="link" href="/download.html">安装与校验说明 <span>→</span></a>
+    </div>
+${artifact}
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<div class="wrap inner prose">
+  <h1>工作台里能做什么？</h1>
+  <p class="lead">从项目文件夹出发，在同一段对话里阅读代码、动手修改、检查测试。</p>
+  <section id="compare">
+    <span id="vs-web"></span>
+    <h2>项目就在手边</h2>
+    <p>指定工作区后，Agent 可以按授权范围读取项目。遇到跨文件的问题，先让它找到入口、调用关系和相关测试。保留当前会话，再继续讨论改动。</p>
+    <blockquote>找到负责退出清理的代码。用户重复点击退出时，哪些步骤可能执行两次？</blockquote>
+  </section>
+  <section id="vs-cli">
+    <h2>从分析转向执行</h2>
+    <p>确认方案后，在允许修改的工作区中指明要改的文件、希望保留的行为和测试命令。运行命令时会用到本机环境，项目依赖需要提前准备好。</p>
+    <blockquote>为退出异常增加可选回调，保留原有日志行为。用 node --test 验证回调抛错时仍能退出。</blockquote>
+  </section>
+  <section id="vs-ide">
+    <h2>和你常用的编辑器配合</h2>
+    <p>Agent 写入本地目录的改动可以在编辑器里直接查看。提交前检查新增文件、差异和命令输出，确认测试真的覆盖了目标行为。</p>
+    <a class="link" href="/#workflow">看一次真实任务的改动和测试 <span>→</span></a>
+  </section>
+  <section id="local-first">
+    <h2>代码与数据去哪里？</h2>
+    <p>文件操作和命令在本机执行。调用模型时，提示词和完成任务所需的上下文会经由 Relay 发给模型服务，可能包括代码片段和工具输出。请只打开获准处理的项目，避免在对话里粘贴密钥、密码或个人信息。</p>
+    <a class="link" href="/features.html#workspace">了解工作区和权限 <span>→</span></a>
+  </section>
+</div>

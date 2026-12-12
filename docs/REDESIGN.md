@@ -1,3 +1,5 @@
+> 历史设计记录，适用于 2026 年 10 月的旧版站点。当前 ZMZAI Code 官网开发与发布流程见 [README](../README.md)。
+
 # Lectern 落地页重构方案
 
 > 状态：**第 1–7 步已实施**（404、Hero 左半、`#loop` + 生产链分组、Foundation + Workflow、features 筛选与示意预览、why 对照表、Download 增强 + changelog.html）。第 8–9 步按 §4.10 的兜底策略暂缓：真实截图资产未就绪，hero 保留现有 CSS 演示，**不以生成图冒充产品截图**；截图管线与演示区块待有真图后再做。

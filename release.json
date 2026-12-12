@@ -1,16 +1,10 @@
 {
-  "version": "0.18.0",
-  "release_date": "2026-10-26",
-  "pill": "v0.18.0 · 更新日志",
-  "release_note": "记忆主动检索上线：对话中可以直接让助手检索长期记忆，自动排除本轮开头已注入的部分；检索失败如实回报，不打断任务",
-  "asset_rev": "20261026b",
+  "version": "1.0.0",
+  "release_date": "2026-12-12",
+  "release_note": "更新中文工作台，调整默认工作区和任务重试提示。新增「账户与用量」及「自动更新」开关。登录过期后可在原工作台重新登录，手动回滚后会暂停自动更新。",
+  "asset_rev": "20261212a",
   "site_url": "https://lectern.zmzai.cloud",
-  "oss_base": "https://zmzai.oss-cn-beijing.aliyuncs.com/releases/harness",
-  "artifacts": {
-    "macos_dmg": "Lectern-0.18.0-arm64.dmg",
-    "macos_zip": "Lectern-0.18.0-arm64-mac.zip",
-    "windows_exe": "Lectern-Setup-0.18.0.exe",
-    "windows_zip": "Lectern-0.18.0-win.zip",
-    "sha256": "SHA256SUMS.txt"
-  }
+  "oss_base": "https://zmzai.oss-cn-beijing.aliyuncs.com/releases/zmzai-code",
+  "sha256": "cbb163da8af3a9a017e46cc7f323b9c5b5a914b3112c34715710f3d28b36af4f",
+  "size": 315773520
 }

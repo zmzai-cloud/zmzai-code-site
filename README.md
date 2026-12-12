@@ -1,0 +1,36 @@
+# ZMZAI Code 官网
+
+当前提供中文 macOS Apple Silicon 调试版。站点继续使用 [原有域名](https://lectern.zmzai.cloud) 和历史页面路径。应用源码与发布记录见 [zmzai-cloud/zmzai-code](https://github.com/zmzai-cloud/zmzai-code)。
+
+## 修改与预览
+
+编辑 `pages/` 下的页面和共享布局。首页的任务摘录来自一次真实的退出清理回归测试，经精简排版展示。使用指南、常见问题和更新日志保留原有 URL。页面头信息、下载地址、站点地图和缓存版本由 `release.json` 统一生成。
+
+在仓库根目录使用 Python 3.9 或更新版本运行以下命令。生成的根目录 HTML、站点地图和字体需要一起提交。任何样式、脚本改动都要递增 `asset_rev`，避免浏览器继续使用长期缓存的文件。
+
+```sh
+python3 scripts/sync-version.py
+./scripts/build-fonts.sh
+python3 scripts/check-release.py
+./scripts/guard-pollution.sh --check
+python3 -m http.server 47419 --bind 127.0.0.1
+```
+
+本地打开 [首页](http://127.0.0.1:47419/)。如需更新分享图，在浏览器中以 1200 × 630、1 倍像素比截取 [分享模板](http://127.0.0.1:47419/assets/og-image.html)，保存为 `og-image.png`。
+
+安装了 Chrome 和 Playwright 时，可在另一个终端运行 `node scripts/check-ui.cjs`。可通过 `NODE_PATH` 指向已安装 Playwright 的 node_modules。该脚本覆盖七个页面，检查六种屏宽、移动菜单、复制、任务记录切换、下载入口、常见问题和禁用脚本时的内容，截图在未入库的 `_archive/checks/` 中。
+
+## 更新安装包
+
+1. 确认应用构建、外部 ZIP 的字节数与摘要已独立核对，GitHub 对应发布页可用。当前下载渠道为调试版，未通过 Apple Developer ID 签名或公证。
+2. 修改 `release.json` 中的 `version`、`release_date`、`release_note` 与 `asset_rev`。将原版本说明移到 `pages/changelog.html` 的「此前版本」中。版本号用于构造品牌 ZIP 直链及 `zmzai-code-v<版本>` 标签链接。
+3. 从本地对应版本的 ZIP 导入文件长度和 SHA-256，再运行检查。发布流程会在链接缺失或长度不一致时停止。
+
+```sh
+python3 scripts/sync-version.py --artifact /path/to/ZMZAI-Code-1.0.0-macOS-arm64.zip
+./scripts/build-fonts.sh
+python3 scripts/check-release.py --live
+git diff --check
+```
+
+推送到 main 会触发现有静态部署工作流。完成后核对线上首页、下载直链、缓存和自定义 404。站点回退可通过重新部署已验证的历史提交实现。若安装包本身需要撤回，需同步处理桌面更新清单与官网下载入口。

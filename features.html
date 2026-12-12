@@ -1,476 +1,118 @@
-<!DOCTYPE html>
-<html lang="zh-CN" class="docs-page">
+<!doctype html>
+<!-- 由 pages/ 与 release.json 生成。运行 python3 scripts/sync-version.py 更新。 -->
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>功能说明 · Lectern 桌面工作台</title>
-<meta name="description" content="Lectern 每一个功能到底是什么、在哪里找到、怎么用——逐项讲清楚。会话回卷、断点续传、worktree 隔离、权限授权、Diff 审阅、命令面板、本地审计。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快速上手 · ZMZAI Code</title>
+<meta name="description" content="下载安装 ZMZAI Code，登录 Muzhi 账号，选择模型和工作区，检查文件变更、测试结果，更新或回滚应用。">
+<meta name="theme-color" content="#faf9f6">
 <link rel="canonical" href="https://lectern.zmzai.cloud/features.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Lectern · 知末智云">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="功能说明 · Lectern 桌面工作台">
-<meta property="og:description" content="每一项功能是什么、在哪里找到、怎么用——逐项讲清楚。">
+<meta property="og:site_name" content="ZMZAI Code">
+<meta property="og:title" content="快速上手 · ZMZAI Code">
+<meta property="og:description" content="下载安装 ZMZAI Code，登录 Muzhi 账号，选择模型和工作区，检查文件变更、测试结果，更新或回滚应用。">
 <meta property="og:url" content="https://lectern.zmzai.cloud/features.html">
-<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png">
+<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="功能说明 · Lectern 桌面工作台">
-<meta name="twitter:description" content="每一项功能是什么、在哪里找到、怎么用——逐项讲清楚。">
-<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/misans-regular.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/noto-serif-sc-700.woff2">
-<link rel="stylesheet" href="/theme.css?v=20261026b">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="/fonts/misans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme.css?v=20261212a">
+<script src="/theme.js?v=20261212a" defer></script>
+
 </head>
 <body>
-<a class="skip" href="#main">跳到内容</a>
-<nav>
-  <div class="wrap nav-inner">
-    <a class="lockup" href="index.html">
-      <img src="/logo.png" alt="zmzai" width="22" height="22" loading="eager" decoding="async">
-      <span class="lockup-word">ZMZAI<span class="lockup-sub">· Lectern</span></span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html#workflow">工作流</a>
-      <a href="index.html#features">特性</a>
-      <a href="features.html" class="active" aria-current="page">功能说明</a>
-      <a href="why.html">优势</a>
-      <a href="roadmap.html">路线</a>
-      <a href="index.html#ecosystem">生态</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://zmzai.cloud" target="_blank" rel="noopener">zmzai.cloud ↗</a>
-      <a class="nav-cta" href="index.html#download">下载 v0.18.0</a>
-    </div>
-      <button class="nav-burger" aria-label="菜单" aria-expanded="false" aria-controls="navLinks"><i></i></button>
-  </div>
-</nav>
-
-<header class="page-head" id="main">
-  <div class="wrap">
-    <div class="sec-eyebrow reveal in">Features</div>
-    <h1 class="reveal in" data-delay="1">每一个功能，摊开讲。</h1>
-    <p class="sec-desc reveal in" data-delay="2">本页逐项介绍 Lectern 的十七项功能：它是什么、在哪里找到、怎么用。你也可以拖动回卷演示的时间轴，体验恢复到先前步骤的过程。</p>
-    <aside class="page-pullquote reveal in" data-delay="3" aria-label="本页的功能分组">
-      <span class="pq-cell pq-le">会话</span>
-      <span class="pq-sep" aria-hidden="true"></span>
-      <span class="pq-cell pq-le">执行与审阅</span>
-      <span class="pq-sep" aria-hidden="true"></span>
-      <span class="pq-cell pq-le">效率</span>
-      <span class="pq-sep" aria-hidden="true"></span>
-      <span class="pq-cell pq-le">数据与安全</span>
-      <span class="pq-sep" aria-hidden="true"></span>
-      <span class="pq-cell pq-le">交付与执行</span>
-      <span class="pq-sep" aria-hidden="true"></span>
-      <span class="pq-cell pq-le">生产链</span>
-      <span class="pq-sep" aria-hidden="true"></span>
-      <span class="pq-cell pq-le">对话体验</span>
-    </aside>
+<a class="skip" href="#main">跳到主要内容</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="33" height="33">ZMZAI Code</a>
+    <nav id="navLinks" aria-label="主导航">
+      <a href="/why.html">功能介绍</a>
+      <a href="/features.html" aria-current="page">快速上手</a>
+      <a href="/roadmap.html">常见问题</a>
+      <a href="/changelog.html">更新日志</a>
+      <a href="https://github.com/zmzai-cloud/zmzai-code">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="button small" href="/download.html">下载<span class="wide">调试版</span> ↓</a>
+    <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks" hidden><span></span><span></span></button>
   </div>
 </header>
-
-<section id="features-docs">
-  <div class="wrap">
-    <div class="docs-filter" role="group" aria-label="按分组筛选功能">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
-      <button class="chip" type="button" data-filter="sessions" aria-pressed="false">会话</button>
-      <button class="chip" type="button" data-filter="review" aria-pressed="false">执行与审阅</button>
-      <button class="chip" type="button" data-filter="efficiency" aria-pressed="false">效率</button>
-      <button class="chip" type="button" data-filter="data" aria-pressed="false">数据与安全</button>
-      <button class="chip" type="button" data-filter="delivery" aria-pressed="false">交付与执行</button>
-      <button class="chip" type="button" data-filter="pipeline" aria-pressed="false">生产链</button>
-      <button class="chip" type="button" data-filter="conversation" aria-pressed="false">对话体验</button>
-    </div>
-    <div class="docs-layout">
-
-      <aside class="docs-side" aria-label="功能目录">
-        <div class="docs-side-group">会话</div>
-        <a href="#f-sessions"><span class="docs-item-no">01</span>多会话管理</a>
-        <a href="#f-rewind"><span class="docs-item-no">02</span>回卷</a>
-        <a href="#f-resume"><span class="docs-item-no">03</span>断点续传</a>
-        <a href="#f-worktree"><span class="docs-item-no">04</span>worktree 隔离</a>
-        <div class="docs-side-group">执行与审阅</div>
-        <a href="#f-permission"><span class="docs-item-no">05</span>权限授权</a>
-        <a href="#f-diff"><span class="docs-item-no">06</span>Diff 审阅</a>
-        <div class="docs-side-group">效率</div>
-        <a href="#f-cmdk"><span class="docs-item-no">07</span>命令与搜索</a>
-        <a href="#f-context"><span class="docs-item-no">08</span>上下文掌控</a>
-        <div class="docs-side-group">数据与安全</div>
-        <a href="#f-tray"><span class="docs-item-no">09</span>托盘常驻与通知</a>
-        <a href="#f-audit"><span class="docs-item-no">10</span>本地数据与审计</a>
-        <div class="docs-side-group">交付与执行</div>
-        <a href="#f-browser-qa"><span class="docs-item-no">11</span>真浏览器验证</a>
-        <a href="#f-computer-use"><span class="docs-item-no">12</span>桌面控制</a>
-        <div class="docs-side-group">生产链</div>
-        <a href="#f-subagents"><span class="docs-item-no">13</span>子代理生产链路</a>
-        <a href="#f-host"><span class="docs-item-no">14</span>Host 命令可靠性</a>
-        <a href="#f-verify"><span class="docs-item-no">15</span>合并结果实检</a>
-        <div class="docs-side-group">对话体验</div>
-        <a href="#f-stream"><span class="docs-item-no">16</span>会话流与工作流程</a>
-        <a href="#f-memory"><span class="docs-item-no">17</span>项目记忆</a>
-      </aside>
-
-      <div class="docs-main">
-
-        <article class="docs-item" id="f-sessions" data-group="sessions">
-          <div class="docs-no">01</div>
-          <h2>多会话管理</h2>
-          <div class="docs-tag">sessions · sidebar</div>
-          <p class="docs-what">左侧栏是全部会话的时间线：今天、本周、更早。会话可以置顶、归档、重命名，跨项目聚在一起，也能用 <span class="local-code">⌘P</span> 直接按名字跳转。</p>
-          <p class="docs-what">有 agent 停下来等授权的会话，侧栏里会亮「待确认」徽标——它的优先级高于一切状态，扫一眼就知道哪条线卡住需要你。</p>
-          <div class="docs-preview" aria-hidden="true">
-            <div class="dp-cap"><span>sessions · 侧栏</span><span>CSS 示意</span></div>
-            <div class="dp-body">
-              <div class="dp-search">搜索会话</div>
-              <div class="dp-group">今天</div>
-              <div class="dp-sess-row is-active"><span class="dp-sess-name">重构客户端重连逻辑</span><span class="dp-tag dp-tag-wait">待确认</span></div>
-              <div class="dp-sess-row"><span class="dp-sess-name">迁移审计事件表</span><span class="dp-tag dp-tag-run">运行中</span></div>
-              <div class="dp-sess-row"><span class="dp-sess-name">补齐安装校验文档</span><span class="dp-sess-meta">2h</span></div>
-              <div class="dp-group dp-extra">本周</div>
-              <div class="dp-sess-row dp-extra"><span class="dp-sess-name">回卷事件溯源</span><span class="dp-sess-meta">周一</span></div>
-              <div class="dp-sess-row dp-extra"><span class="dp-sess-name">安装包 smoke 复验</span><span class="dp-sess-meta">周日</span></div>
-            </div>
-          </div>
-          <p class="docs-where"><b>在哪：</b>主窗口左侧栏；跳转在 <span class="local-code">⌘P</span> 面板。</p>
-        </article>
-
-        <article class="docs-item" id="f-rewind" data-group="sessions">
-          <div class="docs-no">02</div>
-          <h2>回卷</h2>
-          <div class="docs-tag">rewind · truncate-from · event sourcing</div>
-          <p class="docs-what">会话底部有一条时间轴。把游标拖回任意一轮之前，消息树就在那个点截断，agent 从那里重新出发——不是清空上下文重来，是把走错的那一段切掉。</p>
-          <p class="docs-what">截断走事件溯源，同时下发 rewound 事件：被切掉的消息不会在断线重连重放时「复活」。这一步是 v0.4.x 里最花力气的一处工程，因为要让回放和现场保持一致。</p>
-          <div class="docs-demo" aria-label="回卷演示：拖动时间轴回卷会话">
-            <div class="demo-head">
-              <span>●</span><b>session · 连接逻辑重构</b>
-              <span class="demo-state" id="demoState"><i aria-hidden="true"></i><span id="demoStateText">running</span></span>
-            </div>
-            <div class="demo-steps">
-              <div class="demo-step" id="st1"><b>你</b>　重构客户端的重连逻辑，跑通测试后提交。</div>
-              <div class="demo-step" id="st2"><span class="st-tag">read</span><span class="st-path">lib/client.ts</span>　订阅与退避逻辑</div>
-              <div class="demo-step" id="st3"><span class="st-tag">edit</span><span class="st-path">lib/retry.ts</span>　backoff 1s → 15s</div>
-              <div class="demo-step" id="st4"><span class="st-tag">bash</span><span class="st-path">pnpm test client</span>　✓ 14 passed</div>
-            </div>
-            <div class="demo-foot">
-              <button class="pp" id="demoPp" aria-label="播放 / 暂停"><svg id="demoPpIcon" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="3" height="8"/><rect x="6" y="1" width="3" height="8"/></svg></button>
-              <div class="track" id="demoTrack" role="slider" aria-label="回卷时间轴，可拖动"><div class="track-fill" id="demoFill"></div><i class="tick" style="left:24%"></i><i class="tick" style="left:46%"></i><i class="tick" style="left:68%"></i><i class="tick" style="left:90%"></i><div class="head" id="demoHead"></div></div>
-              <span class="tclock" id="demoClock">00:00 / 00:06</span>
-            </div>
-          </div>
-          <p class="docs-where"><b>在哪：</b>会话窗口底部的时间轴，拖动即回卷；游标停在哪一轮，续跑就从哪一轮开始。</p>
-        </article>
-
-        <article class="docs-item" id="f-resume" data-group="sessions">
-          <div class="docs-no">03</div>
-          <h2>断点续传</h2>
-          <div class="docs-tag">sse resume · reconnect</div>
-          <p class="docs-what">事件流带序号，断线后从断点重放而不是整页重来；重连按指数退避自动进行。合盖休眠、切代理、弱网——回来时画面接着刚才的地方继续走。</p>
-          <p class="docs-what">这条链路同样覆盖中途断流的模型故障转移：备用端点接上后，会话状态不丢。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">你会遇到它的时候</div>
-            <ol>
-              <li>合上盖子再打开，会话自动续上，中间输出不缺页。</li>
-              <li>状态栏短暂显示重连中，无需手动刷新或重开会话。</li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="docs-item" id="f-worktree" data-group="sessions">
-          <div class="docs-no">04</div>
-          <h2>任务隔离工作区</h2>
-          <div class="docs-tag">git worktree · full lifecycle · v0.10</div>
-          <p class="docs-what">新会话可以跑在当前仓库的 git worktree 副本里：agent 的所有改动落在隔离分支，主工作区一行不脏。0.10 把它补成完整生命周期——创建先登记再动 Git（失败不静默降级）、目标分支创建时就固定（整合不再跟随主目录当前分支）、每一步查返回码。</p>
-          <p class="docs-what">整合是一道关卡：先核对目标分支没被别人推进（CAS 比对，不符就拒绝），再在受管临时区做合并——冲突会保留现场与冲突清单，修完重试；合并提交、推进目标、验证结果每步落 integration journal，中途断了能接着走、不重复合并。整合完工作区保留，会话继续指向它，不悄悄切回主目录。</p>
-          <p class="docs-what">审查有锚点：进入审查时生成内容指纹（已提交、未提交、untracked 全覆盖），验证证据绑定这份快照——审查之后谁再动过源码，旧证据一眼判定失效。</p>
-          <p class="docs-what">0.11 起整合前多一道实检：合并真正推进你的分支之前，先对<b>合并出来的结果</b>执行仓库声明的验证计划，细节见 <a href="#f-verify">合并结果实检</a>。</p>
-          <p class="docs-where"><b>在哪：</b>新建会话时勾选「worktree 隔离」；整合与丢弃入口在会话的变更看板。</p>
-        </article>
-
-        <article class="docs-item" id="f-permission" data-group="review">
-          <div class="docs-no">05</div>
-          <h2>权限授权</h2>
-          <div class="docs-tag">hitl · permission cards</div>
-          <p class="docs-what">需要权限的动作——读文件之外的一切写操作与命令执行——agent 会停下来，弹出授权卡片：动什么、为什么、影响哪个路径，说清楚再问你。</p>
-          <p class="docs-what">三个按钮对应三种信任粒度：<b>拒绝</b>、<b>允许一次</b>、<b>总是允许</b>。选择会记入审计，事后可查可撤销。</p>
-          <p class="docs-what">人不在时任务卡在授权，侧栏亮「待确认」，托盘图标同步变化，系统通知提醒你回来拍板。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">典型流程</div>
-            <ol>
-              <li>agent 请求执行 <span class="local-code">pnpm test</span>，卡片说明命令与工作区。</li>
-              <li>选「允许一次」——本轮生效；选「总是允许」——同类命令后续静默放行。</li>
-              <li>每一次决定都落 <span class="local-code">audit.db</span>，来源分开记账。</li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="docs-item" id="f-diff" data-group="review">
-          <div class="docs-no">06</div>
-          <h2>Diff 审阅</h2>
-          <div class="docs-tag">shiki highlight · changes panel</div>
-          <p class="docs-what">右侧看板实时呈现本轮触碰的文件与变更，Shiki 按语言按需加载语法高亮，明暗主题跟随系统。改动是逐行的，不是一段模糊的「已修改」。</p>
-          <p class="docs-what">确认与提交由你决定——机器不替你拍板。</p>
-          <div class="docs-preview" aria-hidden="true">
-            <div class="dp-cap"><span>changes · lib/retry.ts</span><span>+18 −6</span></div>
-            <div class="dp-body">
-              <div class="dp-code">
-                <div class="dp-ln"><span class="dp-gutter">41</span><span class="dp-del">− const delay = 1000 * attempt;</span></div>
-                <div class="dp-ln"><span class="dp-gutter">42</span><span class="dp-add">+ const MAX_BACKOFF = 15_000;</span></div>
-                <div class="dp-ln"><span class="dp-gutter">43</span><span class="dp-add">+ const delay = Math.min(</span></div>
-                <div class="dp-ln"><span class="dp-gutter">44</span><span class="dp-add">+   base * 2 ** attempt, MAX_BACKOFF</span></div>
-                <div class="dp-ln"><span class="dp-gutter">45</span><span class="dp-add">+ );</span></div>
-                <div class="dp-ln"><span class="dp-gutter">46</span><span class="dp-ctx">  await sleep(delay);</span></div>
-              </div>
-              <div class="dp-foot"><span>3 files changed</span><span class="dp-ok">14 tests passed</span></div>
-            </div>
-          </div>
-          <p class="docs-where"><b>在哪：</b>会话右侧的 CHANGES 看板，随执行实时更新。</p>
-        </article>
-
-        <article class="docs-item" id="f-cmdk" data-group="efficiency">
-          <div class="docs-no">07</div>
-          <h2>命令与搜索</h2>
-          <div class="docs-tag">cmd-K · cmd-P · cmd-Shift-F</div>
-          <p class="docs-what">三模式命令面板，键盘优先：<kbd>⌘K</kbd> 执行命令，<kbd>⌘P</kbd> 跳转会话，<kbd>⌘⇧F</kbd> 全文搜索全部历史——不只是标题，消息正文也在索引里。</p>
-          <p class="docs-what">和引擎对话不离开键盘，是这套工作台的基本假设。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">快捷键速查</div>
-            <ol>
-              <li><kbd>⌘K</kbd> —— 命令面板：新建会话、切换模型、打开设置。</li>
-              <li><kbd>⌘P</kbd> —— 会话跳转：按名字或项目过滤，回车即达。</li>
-              <li><kbd>⌘⇧F</kbd> —— 全文搜索：跨全部会话找一句话。</li>
-            </ol>
-          </div>
-        </article>
-
-        <article class="docs-item" id="f-context" data-group="efficiency">
-          <div class="docs-no">08</div>
-          <h2>上下文掌控</h2>
-          <div class="docs-tag">@-mention · context meter</div>
-          <p class="docs-what">输入框里 <span class="local-code">@</span> 可以直接引用文件与目录，agent 读的是你指的那一份，不靠猜。Composer 下方的占用条实时显示当前上下文用量，快满的时候你先知道。</p>
-          <p class="docs-what">每个会话可以单独选模型，长任务和轻问答不必共用一个配置。</p>
-          <p class="docs-where"><b>在哪：</b>底部 Composer 的 <span class="local-code">@</span> 引用与上下文占用条；模型选择在 Composer 右下角。</p>
-        </article>
-
-        <article class="docs-item" id="f-tray" data-group="data">
-          <div class="docs-no">09</div>
-          <h2>托盘常驻与通知</h2>
-          <div class="docs-tag">menubar · notifications</div>
-          <p class="docs-what">菜单栏图标常驻显示运行状态：运行中、等待授权一目了然。任务完成或需要你回来时发系统通知——人不在屏幕前，也不错过任何一条线。</p>
-          <p class="docs-where"><b>在哪：</b>macOS 菜单栏（屏幕右上角）；通知走系统通知中心。</p>
-        </article>
-
-        <article class="docs-item" id="f-audit" data-group="data">
-          <div class="docs-no">10</div>
-          <h2>本地数据与审计</h2>
-          <div class="docs-tag">sqlite · audit.db · local first</div>
-          <p class="docs-what">全部数据在你的磁盘上：会话落在单文件 SQLite（<span class="local-code">zmzai.db</span>），每一次文件写入与命令执行单独记入 <span class="local-code">audit.db</span>，manual / auto / fine-grained 三种来源分开记账，失败不阻塞主流程。</p>
-          <p class="docs-what">卸载应用不会自动删数据；备份就是把目录拷走。模型推理经过 relay，其余什么都不上云。</p>
-          <p class="docs-where"><b>在哪：</b><span class="local-code">~/Library/Application Support/Lectern</span>（Windows 为 <span class="local-code">%APPDATA%\Lectern</span>）。</p>
-        </article>
-
-        <article class="docs-item" id="f-browser-qa" data-group="delivery">
-          <div class="docs-no">11</div>
-          <h2>真浏览器验证</h2>
-          <div class="docs-tag">built-in chromium · evidence · v0.10</div>
-          <p class="docs-what">改了 Web 项目的交付，验收由应用内置的 Chromium 真跑一遍：加载路由、点按钮、填输入、断言 DOM——HTTP 200、有一张截图、没报 console 错，任何单项都不能单独算「通过」，功能断言说了算。</p>
-          <p class="docs-what">证据分项可追溯：每个视口（桌面/移动等多档）每一步独立记录通过/失败，console 报错、资源加载失败、失败现场截图全部留痕。required 断言不过不放行；首次失败在同根预算内自动修复一次，第二次失败停手交还给你。</p>
-          <p class="docs-what">验证前后核对代码指纹——验证后你改了一行代码，旧证据即作废，重新验证才可接受。</p>
-          <div class="docs-preview" aria-hidden="true">
-            <div class="dp-cap"><span>browser qa · 1440×900</span><span>required 断言</span></div>
-            <div class="dp-body">
-              <div class="dp-browser">
-                <div class="dp-url"><span class="dp-dots"><i></i><i></i><i></i></span><span>localhost:5173/workbench</span></div>
-                <div class="dp-page">
-                  <div class="dp-sk" style="width:34%"></div>
-                  <div class="dp-sk is-strong" style="width:62%"></div>
-                  <div class="dp-sk" style="width:48%"></div>
-                </div>
-              </div>
-              <div class="dp-checks">
-                <span class="dp-ok">路由 200</span>
-                <span class="dp-ok">功能断言 6 / 6</span>
-                <span class="dp-ok">console 0 error</span>
-              </div>
-            </div>
-          </div>
-          <p class="docs-where"><b>在哪：</b>交付面板的「浏览器验证」区（项目需在 <span class="local-code">.lectern/workspace.json</span> 声明 devServer）。</p>
-        </article>
-
-        <article class="docs-item" id="f-computer-use" data-group="delivery">
-          <div class="docs-no">12</div>
-          <h2>桌面控制</h2>
-          <div class="docs-tag">macos · accessibility · v0.10</div>
-          <p class="docs-what">原生应用、系统对话框这类没有 API 的界面，agent 通过 macOS 辅助功能做结构化操作——按名称点按钮、读静态文本、走菜单项，不是截图猜坐标。当前仅 macOS（Windows 显示为不可用，不假报）。</p>
-          <p class="docs-what">安全机制是硬的：动作前必须观察、动作后核对效果；观察 5 秒过期，陈旧点击直接拒绝；全桌面同一时刻只有一个控制者；⌘⇧⌫ 一键紧急停止，排队动作全部作废。密码、验证码永远由你输入，凭据不进模型上下文。</p>
-          <p class="docs-what">每次动作脱敏记入交付证据——它动了哪个控件、结果如何，事后可查。</p>
-          <p class="docs-where"><b>在哪：</b>需要时 agent 请求桌面控制；顶部出现常驻控制条（显示正在控制的应用与停止入口）。首次使用需在系统设置授予「辅助功能」与「屏幕录制」权限。</p>
-        </article>
-
-        <article class="docs-item" id="f-subagents" data-group="pipeline">
-          <div class="docs-no">13</div>
-          <h2>子代理生产链路</h2>
-          <div class="docs-tag">agent_spawn · park · verify · v0.11</div>
-          <p class="docs-what">Agent 干大活时可以派出多个<b>只读子代理并行探索</b>（比如「这两个模块分别梳理依赖」），自己继续推进主线。子代理各自带上下文与工具白名单，全局共享运行额度（全局 6 个 / 每任务 3 个），任务树之外的操作一律拒绝。</p>
-          <p class="docs-what">收尾是自动的：父任务这轮做完但子代理还没收尾，就进入「等候子代理」调度态（不烧模型轮次、不需要你发「继续」）；子代理完成后父任务自动续跑，结果并入上下文再汇总交付。交付有门禁——子代理还在跑、结果没被纳入或复核没通过，任务不能宣称完成；<b>子失败绝不伪装成成功</b>，失败原因进记录由父任务决定补救。</p>
-          <p class="docs-what">经得起崩溃：派生带幂等键（同一次派生重试拿到同一个子代理）；应用重启后，排队中的子任务自动恢复执行，中断的进入恢复审查——不重放结果未知的副作用。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">机制要点</div>
-            <ol>
-              <li><b>失败不伪装完成</b>：子代理失败原因进记录，父任务看得见才决定补救。</li>
-              <li><b>额度与边界</b>：全局 6 个 / 每任务 3 个；任务树之外的操作一律拒绝。</li>
-              <li><b>崩溃可续</b>：排队中的子任务自动恢复，中断的进入恢复审查，不重放未知副作用。</li>
-              <li><b>派生幂等</b>：同一次派生重试只会拿到同一个子代理，不会重复执行。</li>
-            </ol>
-          </div>
-          <p class="docs-what">0.12 起，子代理的进展在<b>工作台「子代理」标签页</b>里实时可读：只读渲染子会话的完整转录，运行中的子代理即使不点开也会自动跟随，并行派生多个时用顶部标签切换——不再需要猜它卡在哪一步。</p>
-          <div class="docs-preview" aria-hidden="true">
-            <div class="dp-cap"><span>subagents · 2 并行</span><span>只读</span></div>
-            <div class="dp-body">
-              <div class="dp-node is-root"><i class="dp-dot"></i><span>主任务 · 会话流改造</span><em class="dp-state">running</em></div>
-              <div class="dp-branch">
-                <div class="dp-node"><i class="dp-dot is-done"></i><span>子代理 A · 梳理事件投影</span><em class="dp-state dp-ok">done</em></div>
-                <div class="dp-node"><i class="dp-dot is-live"></i><span>子代理 B · 盘点测试覆盖</span><em class="dp-state">running</em></div>
-              </div>
-              <div class="dp-result">已回收 1 / 2 · 父任务自动等候</div>
-            </div>
-          </div>
-          <p class="docs-where"><b>在哪：</b>模型在需要并行探索时自动使用（agent_spawn 工具族）；子任务行在会话流里，完整转录在工作台右侧的「子代理」标签页。</p>
-        </article>
-
-        <article class="docs-item" id="f-host" data-group="pipeline">
-          <div class="docs-no">14</div>
-          <h2>Host 命令可靠性</h2>
-          <div class="docs-tag">single executor · receipt · v0.11</div>
-          <p class="docs-what">所有命令经<b>独立 Host 进程</b>执行，与界面服务隔离。Host 出问题时明确报「结果未知」——<b>绝不静默换一条路重跑</b>，杜绝同一命令被执行两次。</p>
-          <p class="docs-what">每条命令都可查<b>回执</b>：同一个 requestId 重试只会拿回原结果，不会二次执行。多项目会话按持久归属路由；重复会话、缺失挂载按错误处理，不静默串库。</p>
-          <p class="docs-what">启动即对账：重启后遗留任务立即结算，首屏看到的就是恢复后的真实状态。执行模式在启动时锁定——Host 故障不会悄悄退回进程内执行来掩盖问题。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">机制要点</div>
-            <ol>
-              <li><b>单一执行者</b>：命令只经 Host 执行，界面服务不越权代跑。</li>
-              <li><b>回执幂等</b>：同一 requestId 重试拿回原结果，不产生第二次副作用。</li>
-              <li><b>启动对账</b>：遗留任务在启动时结算，恢复状态先于你的第一次操作。</li>
-              <li><b>故障显式</b>：结果未知就标结果未知，不静默降级、不串库。</li>
-            </ol>
-          </div>
-          <p class="docs-where"><b>在哪：</b>无需单独开启——命令默认经独立 Host 执行；Host 异常会在执行结果里明确标注，恢复状态在应用重启后首屏可见。</p>
-        </article>
-
-        <article class="docs-item" id="f-verify" data-group="pipeline">
-          <div class="docs-no">15</div>
-          <h2>合并结果实检</h2>
-          <div class="docs-tag">verify the merge · not the parts · v0.11</div>
-          <p class="docs-what">合并前对<b>实际合并出的代码</b>执行验证计划（比如真跑一遍测试）——两边测试各自通过、组合到一起挂掉时，<b>你的分支一动不动</b>。验证的是合并结果，不是各自的零件。</p>
-          <p class="docs-what">验证集由仓库声明（<span class="local-code">.lectern/verification.json</span>）；没有计划时按显式「接受未验证」放行并如实标注，不会默默当成已验证。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">机制要点</div>
-            <ol>
-              <li><b>证据绑定</b>：merge commit + 内容指纹 + 计划版本；源码再变，旧证据一眼判失效。</li>
-              <li><b>中断恢复</b>：重新验证才放行，不凭旧证据免检，也不重复合并。</li>
-              <li><b>CAS 护栏</b>：整合期间目标分支被别人推进 → 拒绝并保留现场，不覆盖任何人的工作。</li>
-            </ol>
-          </div>
-          <p class="docs-where"><b>在哪：</b>会话变更看板的整合入口；验证计划写在项目仓库的 <span class="local-code">.lectern/verification.json</span>。</p>
-        </article>
-
-        <article class="docs-item" id="f-stream" data-group="conversation">
-          <div class="docs-no">16</div>
-          <h2>会话流与工作流程</h2>
-          <div class="docs-tag">process rows · workflow group · v0.12</div>
-          <p class="docs-what">过程行弱化：每个工具调用收成一行「图标 中文名 · 摘要」（读取 / 查找 / 搜索 / 执行 / 编辑 / 写入 / 子任务），思考过程是「思考 · 持续了 Ns」——灰字、无边框无背景，层级只靠颜色深浅。运行中保持折叠单行，失败才整行标红并在行尾写「失败」。</p>
-          <p class="docs-what">一轮回答结束后，这一轮的全部过程自动收拢成一行<b>「工作流程 · N 个步骤 · 时长」</b>；想看细节点开就是逐步原文，正文留在原位。有失败时行上直接标出失败数量。</p>
-          <p class="docs-what">运行状态只有一个地方：输入框上方那一行（流光标 + 中文动作 + 时长）。停止键改成与发送同轮廓的墨底白方块——中止是常规操作，红色只留给破坏性确认。运行中断的错误也收成一行「✗ 运行中断 · 一句话原因」，展开才看原始错误与建议。</p>
-          <div class="docs-how">
-            <div class="docs-how-t">你会遇到它的时候</div>
-            <ol>
-              <li>点发送的瞬间输入框清空、气泡同帧上屏，不用等「发了没发走」。</li>
-              <li>任务被中断后发消息被挡下，输入框上方出现「核对并继续上次任务」横幅，一键续跑。</li>
-              <li>回到跑了半天的会话，先看到交付结果，过程想看再展开。</li>
-            </ol>
-          </div>
-          <p class="docs-where"><b>在哪：</b>会话流本身；「工作流程」组在每轮回答末尾；恢复横幅在输入框上方。</p>
-        </article>
-
-        <article class="docs-item" id="f-memory" data-group="conversation">
-          <div class="docs-no">17</div>
-          <h2>项目记忆</h2>
-          <div class="docs-tag">recall injection · candidates · outbox · v0.14</div>
-          <p class="docs-what">登录后 Lectern 自动接通 <b>memory.zmzai.cloud</b>：每个项目跑第一个任务时自动创建专属知识库并绑定，之后的每个新任务开局，把召回的项目约定、有效命令、架构决策与故障结论作为背景注入（会话里有一行「项目记忆 N 条 · 来源」，点开看逐条与相关度）——不用每次重新交代「这个项目怎么构建、踩过什么坑」。</p>
-          <p class="docs-what">写入是受控的：任务交付后自动提炼 ≤5 条知识候选，默认进「待审」——你改写语句后采纳或丢弃；采纳的候选经本地持久 outbox 上传（幂等键 + 指数退避重试，状态不明先对账、绝不盲发），凭据失效自动暂停、恢复后续传。</p>
-          <p class="docs-what">知识库可换绑：选自己有权的任意库，包括 Agent 工作区的库——<b>网页版 Agent 攒下的项目记忆，桌面端直接复用</b>；换绑后旧待上传记录绝不发往新库。</p>
-          <p class="docs-where"><b>在哪：</b>设置 → 记忆（绑定/写入策略/候选待审/同步队列/最近召回）；会话流里的记忆来源行；memory.zmzai.cloud 的「访问令牌」页管理桌面端凭据。</p>
-        </article>
-
-        <p class="docs-foot-note">功能在持续补齐，推理档位贯通、自动更新都在路上——完整清单见 <a href="roadmap.html">路线图</a>；与同类形态的横向对比见 <a href="why.html">为什么是 Lectern</a>。</p>
-
-      </div>
-    </div>
+<main id="main">
+<div class="wrap inner guide" id="features-docs">
+  <aside>
+    <strong>快速上手</strong>
+    <a href="#install">下载与安装</a>
+    <a href="#login">账号和模型</a>
+    <a href="#workspace">选择工作区</a>
+    <a href="#task">执行任务</a>
+    <a href="#results">检查结果</a>
+    <a href="#update">更新与回滚</a>
+  </aside>
+  <div class="prose">
+    <h1>快速上手</h1>
+    <p class="lead">用一个熟悉的项目，完成从阅读代码到验证改动的第一轮任务。</p>
+    <section id="install">
+      <h2>01　下载与安装</h2>
+      <p>在苹果菜单的「关于本机」中确认芯片为 Apple Silicon。当前提供 macOS ARM64 调试包，使用 ad-hoc 签名，未经 Apple Developer ID 签名和公证。</p>
+      <ol>
+        <li><a href="/download.html">下载 ZIP 文件</a>，在终端运行下方命令，核对官网给出的 SHA-256 值。若不一致，请停止安装。</li>
+        <li>解压 ZIP，将应用拖入「应用程序」。为兼容更新器，解压后的文件名保留为 <code>Lectern.app</code>，应用内显示 ZMZAI Code。请保留原文件名。</li>
+        <li>已有同名应用时，先退出并备份。首次打开若被系统拦截，请确认安装来源并遵循系统安全提示。</li>
+      </ol>
+      <pre><code>shasum -a 256 ~/Downloads/ZMZAI-Code-1.0.0-macOS-arm64.zip</code></pre>
+    </section>
+    <section id="login">
+      <h2>02　账号和模型</h2>
+      <p>打开应用后，用 Muzhi 账号登录。登录会话保存在 macOS 钥匙串里。离开公用电脑前，使用应用菜单中的「退出登录」。</p>
+      <p>在输入框下方选择 Relay 提供的模型和可用的推理强度。通过「ZMZAI Code」菜单里的「账户与用量」查看余额和用量明细。每轮消息下方显示 Token 用量，费用以 Relay 账单为准。</p>
+      <p>如果登录在执行中失效，在弹窗里重新登录。回到原会话后，先检查已执行的步骤，再重试未完成的部分。</p>
+    </section>
+    <section id="workspace">
+      <span id="f-worktree"></span><span id="f-permission"></span>
+      <h2>03　选择工作区</h2>
+      <p>默认工作区位于 <code>~/ZMZAI Code/default-workspace</code>。打开已有项目时，在侧栏「工作区」旁添加项目文件夹，确认当前目录和授权范围。初次尝试可以选一份项目副本。编辑重要文件前，先提交或备份已有改动。</p>
+      <p>只问代码时优先选择只读权限。需要修改时，允许在工作区内修改。遇到权限确认，先核对命令、目录和影响范围。</p>
+    </section>
+    <section id="task">
+      <span id="f-sessions"></span><span id="f-stream"></span><span id="f-context"></span><span id="f-resume"></span>
+      <h2>04　执行任务</h2>
+      <p>在当前目录新建会话。输入 <code>@</code> 引用文件，或输入 <code>/</code> 查看指令。说明你要解决的问题、允许改动的范围和验收方法。可以先阅读代码，再在同一会话里追问。</p>
+      <blockquote>先读项目的测试说明。找出登录失败的原因，暂时不要改代码。</blockquote>
+      <blockquote>只修复刚才定位的问题，补一个回归用例。运行相关测试，列出修改文件、执行命令和实际结果。</blockquote>
+      <p>长时间没有进展时，查看工具执行记录和权限提示。停止后先检查文件差异，确认已完成的操作，再要求从失败步骤继续。</p>
+    </section>
+    <section id="results">
+      <span id="f-diff"></span><span id="f-verify"></span><span id="f-audit"></span>
+      <h2>05　检查结果</h2>
+      <p>查看回复中的文件变更和命令输出。使用 Git 的项目可以执行 <code>git status</code> 和 <code>git diff</code>，另行检查新增文件。根据项目说明独立复跑测试，确认通过、失败和跳过的数量。</p>
+    </section>
+    <section id="update">
+      <h2>06　更新与回滚</h2>
+      <p>在「ZMZAI Code」菜单里勾选「自动更新」，应用会在后台检查并下载新版，退出时安装已校验的更新。也可以手动选择「检查更新」，等待下载和校验完成后保存工作，再点「重启并更新」。</p>
+      <p>新版出现问题时，在同一菜单选择「回滚上一版本」，保存工作并确认退出。回滚需要本机有上一版本的备份，会暂停自动更新。若旧版没有更新开关，后续可从官网下载安装。请通过 Git 或备份单独恢复项目改动。</p>
+      <p>如应用无法启动，请从<a href="/changelog.html">更新日志</a>找到之前可用的调试版，退出应用后再手动安装。</p>
+    </section>
+    <section id="legacy">
+      <span id="f-rewind"></span><span id="f-cmdk"></span><span id="f-tray"></span><span id="f-browser-qa"></span><span id="f-computer-use"></span><span id="f-subagents"></span><span id="f-host"></span><span id="f-memory"></span>
+      <h2>旧版用户</h2>
+      <p>新工作台不迁移历史会话。旧版功能和快捷键与当前版本有差异，可查阅<a href="/changelog.html#history">历史发布记录</a>。</p>
+    </section>
   </div>
-</section>
-
-<section class="sub-cta">
-  <div class="wrap">
-    <h2 class="reveal">看完功能，跑一个会话试试。</h2>
-    <p class="sec-desc reveal">下载即用，数据归你。五分钟进入第一个会话。</p>
-    <div class="cta-actions reveal" data-delay="1">
-      <a class="btn btn-outline" href="index.html#download">返回下载 <span class="arrow">→</span></a>
-    </div>
-  </div>
-</section>
+</div>
+</main>
 <footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">zmzai.cloud · 知末智云 · 知其末梢，智在云端</div>
-    <div class="foot-links">
-      <a href="https://zmzai.cloud" target="_blank" rel="noopener">Folio</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern" target="_blank" rel="noopener">GitHub</a>
-      <a href="changelog.html">更新日志</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-lectern/releases/tag/v0.18.0" target="_blank" rel="noopener">v0.18.0</a>
-    </div>
+  <div class="wrap foot" id="ecosystem">
+    <a class="brand" href="/"><img src="/logo.png" width="26" height="26" alt="">ZMZAI Code</a>
+    <a href="/changelog.html">v1.0.0 · 调试版</a>
+    <a href="/roadmap.html#faq">常见问题</a>
+    <a href="https://github.com/zmzai-cloud/zmzai-code/issues">提交反馈 ↗</a>
+    <a href="https://zmzai.cloud">知末智云 ↗</a>
   </div>
 </footer>
-
-<script src="/theme.js?v=20261026b"></script>
-<script>
-/* 回卷演示：拖动时间轴 = 把会话截断到游标处，越过游标的轮次划掉 */
-(function () {
-  var ids = ['st1', 'st2', 'st3', 'st4'];
-  var steps = ids.map(function (id) { return document.getElementById(id); });
-  var AT = [24, 46, 68, 90];
-  var track = document.getElementById('demoTrack');
-  var fill = document.getElementById('demoFill');
-  var head = document.getElementById('demoHead');
-  var pp = document.getElementById('demoPp');
-  var ppIcon = document.getElementById('demoPpIcon');
-  var clock = document.getElementById('demoClock');
-  var state = document.getElementById('demoState');
-  var stateText = document.getElementById('demoStateText');
-  var peak = 0;
-  var DUR = 6000;
-  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-  function render(t, playing) {
-    if (t > peak) peak = t;
-    for (var i = 0; i < steps.length; i++) {
-      var reached = peak >= AT[i];
-      var on = t >= AT[i];
-      steps[i].classList.toggle('on', reached && on);
-      steps[i].classList.toggle('st-cut', reached && !on);
-      steps[i].style.display = reached ? '' : 'none';
-    }
-    fill.style.width = t + '%';
-    head.style.left = t + '%';
-    var sec = Math.round(t / 100 * 6);
-    clock.textContent = '00:0' + sec + ' / 00:06';
-    var rewound = !playing && t < peak;
-    state.classList.toggle('rewound', rewound);
-    stateText.textContent = rewound ? 'rewound' : playing ? 'running' : t >= 100 ? 'completed' : 'paused';
-  }
-  window.LecternTimeline({
-    track: track, button: pp, icon: ppIcon, duration: DUR,
-    render: render, reset: function () { peak = 0; }
-  });
-})();
-</script>
 </body>
 </html>
