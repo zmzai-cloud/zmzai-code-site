@@ -69,7 +69,7 @@ for (const group of document.querySelectorAll('[data-panels]')) {
     panel.tabIndex = 0;
     button.addEventListener('click', () => select(button));
     button.addEventListener('keydown', event => {
-      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: buttons.length - 1 }[event.key];
+      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: buttons.length - 1 }[event.key];
       if (next === undefined) return;
       event.preventDefault();
       const target = buttons[(next + buttons.length) % buttons.length];
@@ -77,26 +77,6 @@ for (const group of document.querySelectorAll('[data-panels]')) {
       target.focus();
     });
   }
-  select(buttons[0]);
+  select(buttons.find(button => button.hasAttribute('data-default')) || buttons[0]);
   list.hidden = false;
-}
-
-// 从云形轮廓绘制线条，所有内容在关闭脚本时仍可阅读。
-for (const figure of document.querySelectorAll('#workflow, .share-art')) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 1100 840');
-  svg.setAttribute('class', 'contours');
-  svg.setAttribute('aria-hidden', 'true');
-  const rings = document.createElementNS(ns, 'g');
-  rings.setAttribute('fill', 'none');
-  rings.setAttribute('stroke', 'currentColor');
-  for (let i = 0; i < 43; i++) {
-    const ring = document.createElementNS(ns,'path');
-    ring.setAttribute('d','M-376 15C-388-129-293-135-217-177S-92-388 63-370C193-356 180-184 297-153S477-44 423 105C344 321 106 124 15 195S-202 381-323 268C-419 178-369 99-376 15Z');
-    ring.setAttribute('transform', 'translate(550 420) rotate(' + (i * .85 - 25) + ') scale(' + (1.16 - i * .013) + ')');
-    rings.append(ring);
-  }
-  svg.append(rings);
-  figure.prepend(svg);
 }

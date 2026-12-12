@@ -53,6 +53,16 @@ async function check() {
     assert.equal(await page.locator('#changes').isVisible(), false);
     await page.getByRole('tab', { name:'代码变更' }).click();
     assert(await page.locator('#changes').isVisible());
+    const fixTask = page.getByRole('tab', {name:'修复免邮计算'});
+    await fixTask.press('ArrowUp');
+    assert(await page.locator('#explore').isVisible());
+    assert.equal(await page.locator('#patch').isVisible(), false);
+    await page.getByRole('tab', {name:'梳理结算流程'}).press('End');
+    assert(await page.locator('#coverage').isVisible());
+    await fixTask.click();
+    assert(await page.locator('#changes').isVisible());
+    await page.getByRole('tab', {name:'测试结果'}).click();
+    assert.match(await page.locator('#tests').textContent(), /3 passed · 0 failed/);
     for (const id of ['read','fix','verify']) {
       await page.locator('[data-copy="'+id+'"]').click();
       assert.equal(await page.evaluate(() => window.lastCopied), await page.locator('#'+id).textContent());
@@ -83,9 +93,16 @@ async function check() {
     await page.waitForURL(host + '/roadmap.html');
     await page.locator('summary').first().click();
     assert(await page.locator('details p').first().isVisible());
+    const phone = await browser.newPage({hasTouch:true, isMobile:true, viewport:{width:390,height:844}});
+    await phone.goto(host + '/');
+    for (const id of ['explore','coverage','patch','tests','changes']) {
+      await phone.locator('[aria-controls="' + id + '"]').tap();
+      assert(await phone.locator('#' + id).isVisible());
+    }
+    await phone.close();
     const plain = await browser.newPage({ javaScriptEnabled:false, viewport:{width:390,height:844} });
     await plain.goto(host + '/');
-    for (const item of ['nav','#changes','#tests','.artifact .primary']) {
+    for (const item of ['nav','#explore','#coverage','#changes','#tests','.artifact .primary']) {
       assert(await plain.locator(item).isVisible(), item+' unavailable without scripts');
     }
     assert.deepEqual(errors, []);

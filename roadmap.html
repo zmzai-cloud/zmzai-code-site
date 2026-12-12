@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>常见问题 · ZMZAI Code</title>
 <meta name="description" content="排查 ZMZAI Code 安装、登录、模型、工作区访问、任务超时和版本回滚问题。">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#dbeeff">
 <link rel="canonical" href="https://lectern.zmzai.cloud/roadmap.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -14,38 +14,40 @@
 <meta property="og:title" content="常见问题 · ZMZAI Code">
 <meta property="og:description" content="排查 ZMZAI Code 安装、登录、模型、工作区访问、任务超时和版本回滚问题。">
 <meta property="og:url" content="https://lectern.zmzai.cloud/roadmap.html">
-<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<meta property="og:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212a">
+<meta name="twitter:image" content="https://lectern.zmzai.cloud/og-image.png?v=20261212b">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/misans-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/theme.css?v=20261212a">
-<script src="/theme.js?v=20261212a" defer></script>
+<link rel="stylesheet" href="/theme.css?v=20261212b">
+<script src="/theme.js?v=20261212b" defer></script>
 
 </head>
-<body>
+<body class="page-roadmap">
 <a class="skip" href="#main">跳到主要内容</a>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="/"><img src="/logo.png" alt="" width="33" height="33">ZMZAI Code</a>
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="38" height="38">ZMZAI Code</a>
     <nav id="navLinks" aria-label="主导航">
       <a href="/why.html">功能介绍</a>
       <a href="/features.html">快速上手</a>
       <a href="/roadmap.html" aria-current="page">常见问题</a>
       <a href="/changelog.html">更新日志</a>
-      <a href="https://github.com/zmzai-cloud/zmzai-code">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="button small" href="/download.html">下载<span class="wide">调试版</span> ↓</a>
+    <a class="github" aria-label="GitHub 源码仓库" href="https://github.com/zmzai-cloud/zmzai-code">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.75 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.15v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+    </a>
+    <a class="button small" href="/download.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载</a>
     <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks" hidden><span></span><span></span></button>
   </div>
 </header>
 <main id="main">
 <div class="wrap inner prose" id="roadmap">
   <h1>常见问题</h1>
-  <p class="lead">当前版本为 macOS 调试版。使用中遇到问题，可以先按以下步骤排查。</p>
+  <p class="lead">从安装、模型用量到任务中断，了解遇到问题时如何继续。</p>
   <div class="faq" id="faq">
     <details>
       <summary>能在 Intel Mac 或 Windows 电脑上安装吗？</summary>
@@ -58,6 +60,14 @@
     <details>
       <summary>登录后为什么没有可用模型？</summary>
       <p>确认网络正常，通过「账户与用量」检查余额，并确认账号有可用的 Relay 模型。登录过期时按提示重新登录。如果仍然为空，请记录时间和页面提示，反馈时遮住账号信息。</p>
+    </details>
+    <details>
+      <summary>如何查看模型费用和剩余额度？</summary>
+      <p>每轮回复下方可以看到 Token 用量。在「ZMZAI Code」菜单中选择「账户与用量」查看余额和明细，实际费用以 Relay 账单为准。</p>
+    </details>
+    <details>
+      <summary>本地项目的代码会发给模型吗？</summary>
+      <p>会。模型请求可能包含任务所需的代码片段和工具输出。打开工作区前请确认项目允许使用外部模型。详情见<a href="/why.html#local-first">项目文件与模型请求</a>。</p>
     </details>
     <details>
       <summary>工作区读取超时，或任务一直停在等待中？</summary>
@@ -85,11 +95,10 @@
 </main>
 <footer>
   <div class="wrap foot" id="ecosystem">
-    <a class="brand" href="/"><img src="/logo.png" width="26" height="26" alt="">ZMZAI Code</a>
-    <a href="/changelog.html">v1.0.0 · 调试版</a>
-    <a href="/roadmap.html#faq">常见问题</a>
-    <a href="https://github.com/zmzai-cloud/zmzai-code/issues">提交反馈 ↗</a>
-    <a href="https://zmzai.cloud">知末智云 ↗</a>
+    <div><a class="brand" href="/"><img src="/logo.png" width="32" height="32" alt="">ZMZAI Code</a><p>© 2026 知末智云</p></div>
+    <div><strong>产品</strong><a href="/why.html">功能介绍</a><a href="/download.html">下载调试版</a><a href="/changelog.html">更新日志</a></div>
+    <div><strong>帮助</strong><a href="/features.html">快速上手</a><a href="/roadmap.html#faq">常见问题</a><a href="/why.html#local-first">数据与权限</a></div>
+    <div><strong>社区</strong><a href="https://github.com/zmzai-cloud/zmzai-code">GitHub ↗</a><a href="https://github.com/zmzai-cloud/zmzai-code/issues">提交反馈 ↗</a><a href="https://zmzai.cloud">知末智云 ↗</a></div>
   </div>
 </footer>
 </body>

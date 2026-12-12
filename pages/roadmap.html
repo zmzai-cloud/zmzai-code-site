@@ -1,6 +1,6 @@
 <div class="wrap inner prose" id="roadmap">
   <h1>常见问题</h1>
-  <p class="lead">当前版本为 macOS 调试版。使用中遇到问题，可以先按以下步骤排查。</p>
+  <p class="lead">从安装、模型用量到任务中断，了解遇到问题时如何继续。</p>
   <div class="faq" id="faq">
     <details>
       <summary>能在 Intel Mac 或 Windows 电脑上安装吗？</summary>
@@ -13,6 +13,14 @@
     <details>
       <summary>登录后为什么没有可用模型？</summary>
       <p>确认网络正常，通过「账户与用量」检查余额，并确认账号有可用的 Relay 模型。登录过期时按提示重新登录。如果仍然为空，请记录时间和页面提示，反馈时遮住账号信息。</p>
+    </details>
+    <details>
+      <summary>如何查看模型费用和剩余额度？</summary>
+      <p>每轮回复下方可以看到 Token 用量。在「ZMZAI Code」菜单中选择「账户与用量」查看余额和明细，实际费用以 Relay 账单为准。</p>
+    </details>
+    <details>
+      <summary>本地项目的代码会发给模型吗？</summary>
+      <p>会。模型请求可能包含任务所需的代码片段和工具输出。打开工作区前请确认项目允许使用外部模型。详情见<a href="/why.html#local-first">项目文件与模型请求</a>。</p>
     </details>
     <details>
       <summary>工作区读取超时，或任务一直停在等待中？</summary>

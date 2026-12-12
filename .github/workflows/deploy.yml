@@ -65,7 +65,7 @@ jobs:
           COPYFILE_DISABLE=1 tar -czf site.tgz \
             index.html features.html why.html roadmap.html changelog.html download.html 404.html \
             theme.css theme.js \
-            favicon.png apple-touch-icon.png og-image.png logo.png \
+            favicon.png apple-touch-icon.png og-image.png logo.png sky.png workbench.png \
             robots.txt sitemap.xml fonts
           ssh -o BatchMode=yes -o IdentitiesOnly=yes \
               -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 \
@@ -75,7 +75,7 @@ jobs:
         if: steps.key.outputs.ready == 'yes'
         run: |
           for p in / /features.html /why.html /roadmap.html /changelog.html /download.html /404.html /theme.css /theme.js \
-                   /favicon.png /apple-touch-icon.png /og-image.png /logo.png \
+                   /favicon.png /apple-touch-icon.png /og-image.png /logo.png /sky.png /workbench.png \
                    /robots.txt /sitemap.xml /fonts/misans-regular.woff2; do
             code=$(curl -s --compressed -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"
@@ -85,7 +85,7 @@ jobs:
           curl -fsS --compressed "$SITE_URL/" -o /tmp/site.html
           cmp index.html /tmp/site.html
           rev=$(python3 -c 'import json; print(json.load(open("release.json"))["asset_rev"])')
-          for asset in download.html theme.css theme.js; do
+          for asset in download.html theme.css theme.js sky.png workbench.png og-image.png; do
             curl -fsS --compressed "$SITE_URL/$asset?v=$rev" -o "/tmp/$asset"
             cmp "$asset" "/tmp/$asset"
           done

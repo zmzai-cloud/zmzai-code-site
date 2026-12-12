@@ -10,7 +10,7 @@
   </aside>
   <div class="prose">
     <h1>快速上手</h1>
-    <p class="lead">用一个熟悉的项目，完成从阅读代码到验证改动的第一轮任务。</p>
+    <p class="lead">准备一台 Apple Silicon Mac、一个有 Relay 模型权限的 Muzhi 账号，以及一份可以在本机运行测试的项目。</p>
     <section id="install">
       <h2>01　下载与安装</h2>
       <p>在苹果菜单的「关于本机」中确认芯片为 Apple Silicon。当前提供 macOS ARM64 调试包，使用 ad-hoc 签名，未经 Apple Developer ID 签名和公证。</p>
@@ -19,7 +19,8 @@
         <li>解压 ZIP，将应用拖入「应用程序」。为兼容更新器，解压后的文件名保留为 <code>Lectern.app</code>，应用内显示 ZMZAI Code。请保留原文件名。</li>
         <li>已有同名应用时，先退出并备份。首次打开若被系统拦截，请确认安装来源并遵循系统安全提示。</li>
       </ol>
-      <pre><code>shasum -a 256 ~/Downloads/${filename}</code></pre>
+      <pre><code id="command">shasum -a 256 ~/Downloads/${filename}</code></pre>
+      <button type="button" class="copy" data-copy="command" hidden>复制命令</button>
     </section>
     <section id="login">
       <h2>02　账号和模型</h2>
@@ -37,8 +38,8 @@
       <span id="f-sessions"></span><span id="f-stream"></span><span id="f-context"></span><span id="f-resume"></span>
       <h2>04　执行任务</h2>
       <p>在当前目录新建会话。输入 <code>@</code> 引用文件，或输入 <code>/</code> 查看指令。说明你要解决的问题、允许改动的范围和验收方法。可以先阅读代码，再在同一会话里追问。</p>
-      <blockquote>先读项目的测试说明。找出登录失败的原因，暂时不要改代码。</blockquote>
-      <blockquote>只修复刚才定位的问题，补一个回归用例。运行相关测试，列出修改文件、执行命令和实际结果。</blockquote>
+      <blockquote>先阅读项目说明和测试配置，找出一个能单独运行的测试文件。告诉我需要的环境、相关源码和测试命令。暂时不要修改文件。</blockquote>
+      <blockquote>运行刚才的测试。检查哪些边界条件还没覆盖，补一个用例，只修改测试文件。再运行一次，列出完整命令和两次结果。</blockquote>
       <p>长时间没有进展时，查看工具执行记录和权限提示。停止后先检查文件差异，确认已完成的操作，再要求从失败步骤继续。</p>
     </section>
     <section id="results">
